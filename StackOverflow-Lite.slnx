@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".dockerignore" />
+    <File Path=".env" />
+    <File Path=".env.Example" />
+    <File Path=".gitignore" />
+    <File Path="docker-compose.yaml" />
+    <File Path="Dockerfile" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Src/">
+    <Project Path="Src/StackOverflow-Lite.Application/StackOverflow-Lite.Application.csproj" />
+    <Project Path="Src/StackOverflow-Lite.Domain/StackOverflow-Lite.Domain.csproj" />
+    <Project Path="Src/StackOverflow-Lite.Host/StackOverflow-Lite.Host.csproj" />
+    <Project Path="Src/StackOverflow-Lite.Infrastructure/StackOverflow-Lite.Infrastructure.csproj" />
+  </Folder>
+</Solution>
