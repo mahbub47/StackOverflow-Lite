@@ -12,4 +12,7 @@ public class Vote
     public Guid? QuestionId { get; set; }
     public Guid? AnswerId { get; set; }
     public VoteType Type { get; set; }
+
+    public Question? Question { get; set; } = null;
+    public Answer? Answer { get; set; } = null;
 }

@@ -16,7 +16,8 @@ public class Answer
     public Guid QuestionId { get; set; }
     public DateTime PostedAt { get; set; }
     public bool IsAccepted { get; set; }
+    public int Score => Votes.Sum(v => (int)v.Type);
 
     public List<Vote> Votes { get; set; } = new List<Vote>();
-    public int Score => Votes.Sum(v => (int)v.Type);
+    public Question Question { get; set; } = null!;
 }
