@@ -1,4 +1,6 @@
-﻿namespace StackOverflow_Lite.Domain.Entities;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace StackOverflow_Lite.Domain.Entities;
 
 /// <summary>
 /// This class represents a question in the StackOverflow Lite application. 
@@ -15,6 +17,8 @@ public class Question
     public Guid AutherId { get; set; }
     public DateTime PostedAt { get; set; }
     public int Score => Votes.Sum(v => (int)v.Type);
+
+    [NotMapped]
     public List<Answer> AcceptedAnswers => Answers.Where(a => a.IsAccepted == true).ToList();
 
     public List<Answer> Answers { get; set; } = new List<Answer>();

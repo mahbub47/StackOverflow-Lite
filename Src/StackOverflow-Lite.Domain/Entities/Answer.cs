@@ -1,4 +1,5 @@
 ﻿using StackOverflow_Lite.Domain.Enums;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace StackOverflow_Lite.Domain.Entities;
 
@@ -16,6 +17,8 @@ public class Answer
     public Guid QuestionId { get; set; }
     public DateTime PostedAt { get; set; }
     public bool IsAccepted { get; set; }
+
+    [NotMapped]
     public int Score => Votes.Sum(v => (int)v.Type);
 
     public List<Vote> Votes { get; set; } = new List<Vote>();
