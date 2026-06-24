@@ -11,10 +11,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\StackOverflow-Lite.Application\StackOverflow-Lite.Application.csproj" />
     <ProjectReference Include="..\StackOverflow-Lite.Domain\StackOverflow-Lite.Domain.csproj" />
     <ProjectReference Include="..\StackOverflow-Lite.Infrastructure\StackOverflow-Lite.Infrastructure.csproj" />

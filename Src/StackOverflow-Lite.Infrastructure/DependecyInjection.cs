@@ -2,8 +2,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using StackOverflow_Lite.Application.Contracts;
 using StackOverflow_Lite.Infrastructure.Persistance;
 using StackOverflow_Lite.Infrastructure.Persistance.Identity;
+using StackOverflow_Lite.Infrastructure.Persistance.Identity.Interfaces;
+using StackOverflow_Lite.Infrastructure.Persistance.Services;
 
 namespace StackOverflow_Lite.Infrastructure;
 
@@ -15,6 +18,10 @@ public static class DependecyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddScoped<IApplicationUserManager, ApplicationUserManager>();
+
+        services.AddScoped<IUserService, UserService>();
+
         services.AddDbContext<ApplicationDbContext>(options =>
         {
             options.UseNpgsql(configuration.GetConnectionString("DefaultConnection"));

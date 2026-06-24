@@ -12,7 +12,7 @@ using StackOverflow_Lite.Infrastructure.Persistance;
 namespace StackOverflow_Lite.Infrastructure.Persistance.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260622194510_InitialMigration")]
+    [Migration("20260624144037_InitialMigration")]
     partial class InitialMigration
     {
         /// <inheritdoc />
@@ -178,14 +178,9 @@ namespace StackOverflow_Lite.Infrastructure.Persistance.Migrations
                     b.Property<Guid>("QuestionId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid?>("QuestionId1")
-                        .HasColumnType("uuid");
-
                     b.HasKey("Id");
 
                     b.HasIndex("QuestionId");
-
-                    b.HasIndex("QuestionId1");
 
                     b.ToTable("Answers");
                 });
@@ -308,6 +303,14 @@ namespace StackOverflow_Lite.Infrastructure.Persistance.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("boolean");
 
@@ -419,10 +422,6 @@ namespace StackOverflow_Lite.Infrastructure.Persistance.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("StackOverflow_Lite.Domain.Entities.Question", null)
-                        .WithMany("AcceptedAnswers")
-                        .HasForeignKey("QuestionId1");
-
                     b.Navigation("Question");
                 });
 
@@ -478,8 +477,6 @@ namespace StackOverflow_Lite.Infrastructure.Persistance.Migrations
 
             modelBuilder.Entity("StackOverflow_Lite.Domain.Entities.Question", b =>
                 {
-                    b.Navigation("AcceptedAnswers");
-
                     b.Navigation("Answers");
 
                     b.Navigation("QuestionTags");
