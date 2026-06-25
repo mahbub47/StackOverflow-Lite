@@ -1,5 +1,4 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StackOverflow_Lite.Application.Features.User.Commands.UserRegistration;
 using StackOverflow_Lite.Application.Features.User.DTOs;

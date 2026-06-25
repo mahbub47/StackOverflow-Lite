@@ -1,12 +1,18 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
 using StackOverflow_Lite.Application.Contracts;
+using StackOverflow_Lite.Infrastructure.Intrfaces;
+using StackOverflow_Lite.Infrastructure.Jwt;
+using StackOverflow_Lite.Infrastructure.JWT.Configure;
 using StackOverflow_Lite.Infrastructure.Persistance;
 using StackOverflow_Lite.Infrastructure.Persistance.Identity;
 using StackOverflow_Lite.Infrastructure.Persistance.Identity.Interfaces;
 using StackOverflow_Lite.Infrastructure.Persistance.Services;
+using System.Text;
 
 namespace StackOverflow_Lite.Infrastructure;
 
@@ -16,9 +22,11 @@ namespace StackOverflow_Lite.Infrastructure;
 /// </summary>
 public static class DependecyInjection
 {
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddScoped<IApplicationUserManager, ApplicationUserManager>();
+
+        services.AddScoped<ITokenService, JwtTokenService>();
 
         services.AddScoped<IUserService, UserService>();
 
@@ -30,6 +38,40 @@ public static class DependecyInjection
         services.AddIdentity<ApplicationUser, IdentityRole<Guid>>()
             .AddEntityFrameworkStores<ApplicationDbContext>()
             .AddDefaultTokenProviders();
+
+        return services;
+    }
+
+    public static IServiceCollection AddJWTAuthentication(this IServiceCollection services, IConfiguration config)
+    {
+        var settings = new JwtSettings();
+        config.GetSection("JwtSettings").Bind(settings);
+        services.AddSingleton<JwtSettings>(settings);
+
+        var key = Encoding.UTF8.GetBytes(settings.Secret);
+
+        services.AddAuthentication(options =>
+        {
+            options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+            options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+        }).AddJwtBearer(options =>
+        {
+            options.RequireHttpsMetadata = true;
+            options.SaveToken = true;
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = new SymmetricSecurityKey(key),
+
+                ValidateIssuer = true,
+                ValidIssuer = settings.Issuer,
+
+                ValidateAudience = true,
+                ValidAudience = settings.Audience,
+
+                ValidateLifetime = true
+            };
+        });
 
         return services;
     }
