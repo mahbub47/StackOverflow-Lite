@@ -5,6 +5,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using StackOverflow_Lite.Application.Contracts;
+using StackOverflow_Lite.Infrastructure.HttpContextResolver;
 using StackOverflow_Lite.Infrastructure.Intrfaces;
 using StackOverflow_Lite.Infrastructure.Jwt;
 using StackOverflow_Lite.Infrastructure.JWT.Configure;
@@ -24,13 +25,17 @@ public static class DependecyInjection
 {
     public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddHttpContextAccessor();
+
+        services.AddScoped<LoginUserResolver>();
+
         services.AddScoped<IApplicationUserManager, ApplicationUserManager>();
 
         services.AddScoped<ITokenService, JwtTokenService>();
 
         services.AddScoped<IUserService, UserService>();
 
-        services.AddDbContext<ApplicationDbContext>(options =>
+        services.AddDbContext<IApplicationDbContext,ApplicationDbContext>(options =>
         {
             options.UseNpgsql(configuration.GetConnectionString("DefaultConnection"));
         });
@@ -72,6 +77,8 @@ public static class DependecyInjection
                 ValidateLifetime = true
             };
         });
+
+        services.AddAuthorization();
 
         return services;
     }

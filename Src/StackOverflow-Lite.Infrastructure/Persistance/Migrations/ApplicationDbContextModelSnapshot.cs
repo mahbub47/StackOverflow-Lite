@@ -177,6 +177,8 @@ namespace StackOverflow_Lite.Infrastructure.Persistance.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AutherId");
+
                     b.HasIndex("QuestionId");
 
                     b.ToTable("Answers");
@@ -249,6 +251,38 @@ namespace StackOverflow_Lite.Infrastructure.Persistance.Migrations
                     b.ToTable("Tags");
                 });
 
+            modelBuilder.Entity("StackOverflow_Lite.Domain.Entities.UserReputation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Downvotes")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
+                    b.Property<int>("ReputationScore")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
+                    b.Property<int>("Upvotes")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("UserReputations");
+                });
+
             modelBuilder.Entity("StackOverflow_Lite.Domain.Entities.Vote", b =>
                 {
                     b.Property<Guid>("Id")
@@ -272,6 +306,8 @@ namespace StackOverflow_Lite.Infrastructure.Persistance.Migrations
                     b.HasIndex("AnswerId");
 
                     b.HasIndex("QuestionId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Votes", t =>
                         {
@@ -413,6 +449,12 @@ namespace StackOverflow_Lite.Infrastructure.Persistance.Migrations
 
             modelBuilder.Entity("StackOverflow_Lite.Domain.Entities.Answer", b =>
                 {
+                    b.HasOne("StackOverflow_Lite.Infrastructure.Persistance.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("AutherId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("StackOverflow_Lite.Domain.Entities.Question", "Question")
                         .WithMany("Answers")
                         .HasForeignKey("QuestionId")
@@ -450,6 +492,15 @@ namespace StackOverflow_Lite.Infrastructure.Persistance.Migrations
                     b.Navigation("Tag");
                 });
 
+            modelBuilder.Entity("StackOverflow_Lite.Domain.Entities.UserReputation", b =>
+                {
+                    b.HasOne("StackOverflow_Lite.Infrastructure.Persistance.Identity.ApplicationUser", null)
+                        .WithOne()
+                        .HasForeignKey("StackOverflow_Lite.Domain.Entities.UserReputation", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("StackOverflow_Lite.Domain.Entities.Vote", b =>
                 {
                     b.HasOne("StackOverflow_Lite.Domain.Entities.Answer", "Answer")
@@ -461,6 +512,12 @@ namespace StackOverflow_Lite.Infrastructure.Persistance.Migrations
                         .WithMany("Votes")
                         .HasForeignKey("QuestionId")
                         .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("StackOverflow_Lite.Infrastructure.Persistance.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Answer");
 

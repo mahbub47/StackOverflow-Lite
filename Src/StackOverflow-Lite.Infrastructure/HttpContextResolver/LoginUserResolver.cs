@@ -1,0 +1,13 @@
+﻿using Microsoft.AspNetCore.Http;
+using System.IdentityModel.Tokens.Jwt;
+
+namespace StackOverflow_Lite.Infrastructure.HttpContextResolver;
+
+public class LoginUserResolver(IHttpContextAccessor context)
+{
+    public Guid? GetLoginUserId()
+    {
+        var claim = context.HttpContext?.User?.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
+        return Guid.TryParse(claim, out var userId) ? userId : null;
+    }
+}

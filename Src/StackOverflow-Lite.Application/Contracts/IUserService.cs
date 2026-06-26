@@ -17,5 +17,7 @@ public interface IUserService
 
     Task<UserLoginDto> UserLoginAsync(string email, string password);
 
-    Task<IEnumerable<UserDto>> GetAllUserAsync();
+    Task<UserDto> GetloginUserAsync();
+    Task<UserDto> GetUserByIdAsync(string id);
+    Task<UserDto> GetUserByUsernameAsync(string username);
 }

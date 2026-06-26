@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Configuration;
 using StackOverflow_Lite.Application.Contracts;
 using StackOverflow_Lite.Application.Features.User.DTOs;
+using StackOverflow_Lite.Infrastructure.HttpContextResolver;
 using StackOverflow_Lite.Infrastructure.Intrfaces;
 using StackOverflow_Lite.Infrastructure.Persistance.Identity;
 using StackOverflow_Lite.Infrastructure.Persistance.Identity.Interfaces;
@@ -10,7 +11,8 @@ namespace StackOverflow_Lite.Infrastructure.Persistance.Services;
 public class UserService(
     IApplicationUserManager userManager, 
     ITokenService tokenService,
-    IConfiguration configuration) : IUserService
+    IConfiguration configuration,
+    LoginUserResolver userResolver) : IUserService
 {
     public async Task<UserDto> CreateUserAsync(
         string firstName, 
@@ -39,6 +41,33 @@ public class UserService(
         return new UserDto(user.Id,user.FirstName,user.LastName, user.Email!, user.UserName!);
     }
 
+    public async Task<UserDto> GetloginUserAsync()
+    {
+        var userId = userResolver.GetLoginUserId();
+        if(userId is null) return null!;
+
+        var user = await userManager.FindByIdAsync(userId.ToString()!);
+        if(user is null) return null!;
+
+        return new UserDto(user.Id, user.FirstName, user.LastName, user.Email!, user.UserName!);
+    }
+
+    public async Task<UserDto> GetUserByIdAsync(string id)
+    {
+        var user = await userManager.FindByIdAsync(id);
+        if(user is null) return null!;
+
+        return new UserDto(user.Id, user.FirstName, user.LastName, user.Email!, user.UserName!);
+    }
+
+    public async Task<UserDto> GetUserByUsernameAsync(string username)
+    {
+        var user = await userManager.FindByNameAsync(username);
+        if (user is null) return null!;
+
+        return new UserDto(user.Id, user.FirstName, user.LastName, user.Email!, user.UserName!);
+    }
+
     public async Task<UserLoginDto> UserLoginAsync(string email, string password)
     {
         var user = await userManager.FindByEmailAsync(email);
@@ -52,11 +81,6 @@ public class UserService(
         var expiry = DateTime.UtcNow.AddDays(double.Parse(configuration.GetSection("JwtSettings")["ExpiryInDays"]!));
 
         return new UserLoginDto(token, expiry.ToString(), user.Id.ToString());
-    }
-
-    public Task<IEnumerable<UserDto>> GetAllUserAsync()
-    {
-        var users = userManager.
     }
 
 }

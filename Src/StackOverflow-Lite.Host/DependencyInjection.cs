@@ -1,4 +1,5 @@
-﻿using Microsoft.OpenApi;
+﻿using LogiSphere.Host.OpenApi;
+using Microsoft.OpenApi;
 using System.Reflection;
 
 namespace StackOverflow_Lite.Host;
@@ -9,7 +10,10 @@ public static class DependencyInjection
     {
         Services.AddControllers();
 
-        Services.AddOpenApi();
+        Services.AddOpenApi(options =>
+        {
+            options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
+        });
 
         Services.AddSwaggerGen(options =>
         {
@@ -34,6 +38,8 @@ public static class DependencyInjection
             {
                 [new OpenApiSecuritySchemeReference("Bearer",document)] = [],
             });
+
+            options.SwaggerDoc("v1", new OpenApiInfo { Title = "My Secure API", Version = "v1" });
         });
 
         return Services;
@@ -51,15 +57,15 @@ public static class DependencyInjection
             {
                 options.SwaggerEndpoint("/openapi/v1.json", "My API v1");
             });
-
-            app.UseHttpsRedirection();
-
-            app.UseAuthentication();
-
-            app.UseAuthorization();
-
-            app.MapControllers();
         }
+
+        app.UseHttpsRedirection();
+
+        app.UseAuthentication();
+
+        app.UseAuthorization();
+
+        app.MapControllers();
 
         return app;
     }
