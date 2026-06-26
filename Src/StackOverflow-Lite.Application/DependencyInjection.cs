@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using StackOverflow_Lite.Application.Core.Behaviors;
 using FluentValidation;
+using MediatR;
 
 namespace StackOverflow_Lite.Application;
 
@@ -14,6 +15,7 @@ public static class DependencyInjection
         {
             configuration.RegisterServicesFromAssembly(assembly);
             configuration.AddOpenBehavior(typeof(ValidationBehavior<,>));
+            configuration.AddBehavior(typeof(IPipelineBehavior<,>),typeof(TransactionBehavior<,>));
         });
 
         services.AddValidatorsFromAssembly(assembly);
