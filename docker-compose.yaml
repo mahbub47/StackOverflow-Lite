@@ -1,0 +1,39 @@
+services:
+  web-api:
+    image: stackoverflow-lite-api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 7197:8080
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionString__DefaultConnection=${DB_CONNECTION_STRING}
+      - JwtSettings__Secret=${JWT_SECRET}
+      - JwtSettings__Issuer=${JWT_ISSUER}
+      - JwtSettings__Audience=${JWT_AUDIENCE}
+      - JwtSettings__ExpiryInDays=${JWT_EXPIRY_IN_DAYS}
+    networks:
+      - stackoverflow-lite-network
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=${DB_USER:-postgres}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME:-StackOverflowLite}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - stackoverflow-lite-network
+    
+networks:
+  stackoverflow-lite-network:
+    driver: bridge
+
+volumes:
+  pgdata:

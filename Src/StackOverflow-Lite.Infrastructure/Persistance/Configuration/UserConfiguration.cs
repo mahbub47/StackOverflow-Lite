@@ -19,6 +19,21 @@ public class UserConfiguration : IEntityTypeConfiguration<ApplicationUser>
             .HasForeignKey(q => q.AutherId)
             .OnDelete(DeleteBehavior.Cascade);
 
+        builder.HasMany<Answer>()
+            .WithOne()
+            .HasForeignKey(a => a.AutherId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasMany<Vote>()
+            .WithOne()
+            .HasForeignKey(v => v.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasOne<UserReputation>()
+            .WithOne()
+            .HasForeignKey<UserReputation>(x => x.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
         builder.HasIndex(e => e.UserName).IsUnique();
         builder.HasIndex(e => e.Email).IsUnique();
 
