@@ -1,0 +1,8 @@
+﻿using ErrorOr;
+
+namespace StackOverflow_Lite.Application.Features.Questions;
+
+public static class QuestionErrors
+{
+    public static Error QuestionCreationFailed => Error.Failure("Question.QuestionCreationFailed", "Question creation failed to some reason");
+}
