@@ -1,5 +1,6 @@
 ﻿
 using Microsoft.AspNetCore.Mvc;
+using StackOverflow_Lite.Application.Features.Questions.Commands.DeleteQuestion;
 using StackOverflow_Lite.Application.Features.Questions.Commands.PostQuestion;
 using StackOverflow_Lite.Application.Features.Questions.Commands.UpdateQuestion;
 using StackOverflow_Lite.Application.Features.Questions.DTOs;
@@ -37,5 +38,12 @@ public class QuestionController : BaseApiController
     {
         var command = new UpdateQuestionCommand(questionId, request.Title, request.Description);
         return ToActionResult(await Mediator.Send(command));
+    }
+
+    [HttpDelete("{questionId}")]
+    public async Task<ActionResult> DeleteQuestion(string questionId)
+    {
+        var request = new DeleteQuestionCommand(questionId);
+        return ToActionResult(await Mediator.Send(request));
     }
 }
