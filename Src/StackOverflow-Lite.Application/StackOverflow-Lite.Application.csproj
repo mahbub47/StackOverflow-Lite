@@ -18,4 +18,9 @@
     <ProjectReference Include="..\StackOverflow-Lite.Domain\StackOverflow-Lite.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Features\Answers\Commands\" />
+    <Folder Include="Features\Answers\Queries\" />
+  </ItemGroup>
+
 </Project>
