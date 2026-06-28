@@ -26,11 +26,7 @@ public class GetUserProfileByIdQueryHandler(
             Name = $"{user.FirstName} {user.LastName}",
             UserName = user.UserName,
             Email = user.Email,
-            ReputationScore = userReputation!.ReputationScore,
-            QuestionCount = userQuestions.Count(),
-            Questions = userQuestions,
-            AnswerCount = userAnswers.Count(),
-            Answers = userAnswers
+            ReputationScore = userReputation!.ReputationScore
         };
     }
 }

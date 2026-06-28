@@ -6,4 +6,5 @@ public record QuestionDto(
     string Description, 
     string AutherUsername, 
     int Score,
-    int AcceptedAnswerCount);
+    int AcceptedAnswerCount,
+    List<string> Tags);
