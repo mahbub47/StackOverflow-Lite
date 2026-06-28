@@ -2,7 +2,6 @@
 using Microsoft.EntityFrameworkCore;
 using StackOverflow_Lite.Application.Contracts;
 using StackOverflow_Lite.Application.Core.Abstraction;
-using StackOverflow_Lite.Application.Features.Answers.DTOs;
 using StackOverflow_Lite.Application.Features.Questions.DTOs;
 using StackOverflow_Lite.Application.Features.User;
 
@@ -10,9 +9,9 @@ namespace StackOverflow_Lite.Application.Features.Questions.Queries.GetQuestionD
 
 public class GetQuestionDetailsQueryHandler(
     IApplicationDbContext dbContext,
-    IUserService userService) : IQueryHandler<GetQuestionDetailsQuery, ErrorOr<QuestionDetailsDto>>
+    IUserService userService) : IQueryHandler<GetQuestionDetailsQuery, ErrorOr<QuestionDto>>
 {
-    public async Task<ErrorOr<QuestionDetailsDto>> Handle(GetQuestionDetailsQuery request, CancellationToken cancellationToken)
+    public async Task<ErrorOr<QuestionDto>> Handle(GetQuestionDetailsQuery request, CancellationToken cancellationToken)
     {
         var questionId = Guid.TryParse(request.QuestionId, out var result);
         var question = await dbContext.Questions.AsNoTracking().Where(q => q.Id == result).FirstOrDefaultAsync(cancellationToken);
@@ -22,21 +21,6 @@ public class GetQuestionDetailsQueryHandler(
         var questionTags = await dbContext.QuestionTags.AsNoTracking().Where(qt => qt.QuestionId == question.Id).ToListAsync(cancellationToken);
         var answers = await dbContext.Answers.AsNoTracking().Where(a => a.QuestionId == question.Id).ToListAsync(cancellationToken);
 
-        List<AnswerDto> answerList = new List<AnswerDto>();
-        foreach(var ans in answers)
-        {
-            var ansAuther = await userService.GetUserByIdAsync(ans.AutherId.ToString());
-            answerList.Add(new AnswerDto
-            {
-                Id = ans.Id.ToString(),
-                Content = ans.Description,
-                IsAccepted = ans.IsAccepted,
-                Score = ans.Score,
-                PostedAt = ans.PostedAt,
-                User = ansAuther
-            });
-        }
-
         var responseTags = new List<string>();
 
         foreach(var qt in questionTags)
@@ -45,15 +29,13 @@ public class GetQuestionDetailsQueryHandler(
             responseTags.Add(tag?.Name ?? "unknown");
         }
 
-        return new QuestionDetailsDto
-        {
-            Id = question.Id.ToString(),
-            Title = question.Title,
-            Description = question.Description,
-            Score = question.Score,
-            Tags = responseTags,
-            Answers = answerList,
-            User = auther
-        };
+        return new QuestionDto(
+            question.Id.ToString(),
+            question.Title,
+            question.Description,
+            auther.UserName,
+            question.Score,
+            question.AcceptedAnswers.Count,
+            responseTags);
     }
 }

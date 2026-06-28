@@ -17,20 +17,13 @@ public class GetUserProfileByUsernameQueryHandler(
 
         var userReputation = await dbContext.UserReputations.AsNoTracking().Where(r => r.UserId == user.Id).FirstOrDefaultAsync();
 
-        var userQuestions = await dbContext.Questions.AsNoTracking().Where(q => q.AutherId == user.Id).ToListAsync();
-        var userAnswers = await dbContext.Answers.AsNoTracking().Where(a => a.AutherId == user.Id).ToListAsync();
-
         return new UserProfileDto
         {
             Id = user.Id,
             Name = $"{user.FirstName} {user.LastName}",
             UserName = user.UserName,
             Email = user.Email,
-            ReputationScore = userReputation!.ReputationScore,
-            QuestionCount = userQuestions.Count(),
-            Questions = userQuestions,
-            AnswerCount = userAnswers.Count(),
-            Answers = userAnswers
+            ReputationScore = userReputation!.ReputationScore
         };
     }
 }

@@ -36,6 +36,14 @@ public abstract class BaseApiController : ControllerBase
             );
     }
 
+    protected ActionResult ToActionResult(ErrorOr<Updated> result)
+    {
+        return result.Match(
+            _ => NoContent(),
+            errors => Problem(errors)
+            );
+    }
+
     private ActionResult Problem(List<Error> errors)
     {
         var firstError = errors.First();

@@ -1,0 +1,24 @@
+﻿using ErrorOr;
+using Microsoft.EntityFrameworkCore;
+using StackOverflow_Lite.Application.Contracts;
+using StackOverflow_Lite.Application.Core.Abstraction;
+using StackOverflow_Lite.Application.Features.Auth;
+
+namespace StackOverflow_Lite.Application.Features.Answers.Commands.UpdateAnswer;
+
+public class UpdateAnswerCommandHandler(
+    IApplicationDbContext dbContext,
+    IUserService userService) : ICommandHandler<UpdateAnswerCommand, ErrorOr<Updated>>
+{
+    public async Task<ErrorOr<Updated>> Handle(UpdateAnswerCommand request, CancellationToken cancellationToken)
+    {
+        var user = await userService.GetloginUserAsync();
+        if (user is null) return AuthErrors.UnauthorizedError;
+        var answer = await dbContext.Answers.Where(a => a.Id == Guid.Parse(request.AnswerId)).FirstOrDefaultAsync();
+        if (answer is null) return AnswerErrors.AnswerNotFoundError;
+        if (answer.AutherId != user.Id) return AuthErrors.UnauthorizedError;
+        answer.Description = request.Description;
+        await dbContext.SaveChangesAsync();
+        return new Updated();
+    }
+}

@@ -2,16 +2,15 @@
 using Microsoft.EntityFrameworkCore;
 using StackOverflow_Lite.Application.Contracts;
 using StackOverflow_Lite.Application.Core.Abstraction;
-using StackOverflow_Lite.Application.Features.Questions.DTOs;
 using StackOverflow_Lite.Application.Features.User;
 
 namespace StackOverflow_Lite.Application.Features.Questions.Commands.UpdateQuestion;
 
 public class UpdateQuestionCommandHandler(
     IApplicationDbContext dbContext,
-    IUserService userService) : ICommandHandler<UpdateQuestionCommand, ErrorOr<CreateQuestionResponseDto>>
+    IUserService userService) : ICommandHandler<UpdateQuestionCommand, ErrorOr<Updated>>
 {
-    public async Task<ErrorOr<CreateQuestionResponseDto>> Handle(UpdateQuestionCommand request, CancellationToken cancellationToken)
+    public async Task<ErrorOr<Updated>> Handle(UpdateQuestionCommand request, CancellationToken cancellationToken)
     {
         var questionId = Guid.TryParse(request.QuestionId, out var result) ? result : Guid.Empty;
         var question = await dbContext.Questions.Where(q => q.Id == questionId).FirstOrDefaultAsync(cancellationToken);
@@ -21,12 +20,8 @@ public class UpdateQuestionCommandHandler(
         if (question.AutherId != user.Id) return UserErrors.UserNotFound;
         question.Title = request.Title;
         question.Description = request.Description;
+        await dbContext.SaveChangesAsync(cancellationToken);
 
-        return new CreateQuestionResponseDto(
-            question.Id.ToString(), 
-            question.Title, 
-            question.Description.ToString(), 
-            question.AutherId.ToString(), 
-            question.PostedAt);
+        return new Updated();
     }
 }
