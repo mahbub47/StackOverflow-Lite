@@ -31,6 +31,28 @@ public class AcceptAnswerCommandHandler(
                                             .FirstOrDefaultAsync(cancellationToken);
         if (answer is null) return AnswerErrors.AnswerNotFoundError;
         if (answer.AutherId == user.Id) return AnswerErrors.CannotAcceptOwnAnswerError;
+
+        var answerAuther = await userService.GetUserByIdAsync(answer.AutherId.ToString());
+        if(answerAuther is not null)
+        {
+            var answerAutherReputation = await dbContext.UserReputations
+                                                        .Where(ur => ur.UserId == answerAuther.Id)
+                                                        .FirstOrDefaultAsync(cancellationToken);
+            if(answer.IsAccepted == true && request.IsAccepted == false)
+            {
+                if(answerAutherReputation?.ReputationScore > 0)
+                {
+                    answerAutherReputation?.ReputationScore -= 1;
+                }
+            }
+            else if (answer.IsAccepted == false && request.IsAccepted == true)
+            {
+                if (answerAutherReputation?.ReputationScore >= 0)
+                {
+                    answerAutherReputation?.ReputationScore += 1;
+                }
+            }
+        }
         answer.IsAccepted = request.IsAccepted;
 
         return new Success();

@@ -28,6 +28,9 @@ public class VoteAnswerCommandHandler(
         var vote = await dbContext.Votes.Where(v => (v.AnswerId == answer.Id) && (v.UserId == user.Id))
                                         .FirstOrDefaultAsync (cancellationToken);
 
+        var answerAuther = await userService.GetUserByIdAsync(answer.AutherId.ToString());
+        var answerAutherReputation = await dbContext.UserReputations.Where(ur => ur.UserId == answerAuther.Id).FirstAsync(cancellationToken);
+
         if(vote is null)
         {
             var newVote = new Vote
@@ -37,21 +40,66 @@ public class VoteAnswerCommandHandler(
                 Type = request.Value == 1 ? VoteType.Upvote : VoteType.Downvote,
             };
 
+            if(newVote.Type == VoteType.Upvote)
+            {
+                answerAutherReputation.Upvotes += 1;
+                answerAutherReputation.ReputationScore += 1;
+            }
+            else
+            {
+                answerAutherReputation.Downvotes += 1;
+                if (answerAutherReputation.ReputationScore > 0)
+                {
+                    answerAutherReputation.ReputationScore -= 1;
+                }
+            }
+
             await dbContext.Votes.AddAsync(newVote);
         }
         else
         {
             if((vote.Type == VoteType.Upvote && request.Value == 1) || (vote.Type == VoteType.Downvote && request.Value == -1))
             {
+                if (vote.Type == VoteType.Upvote)
+                {
+                    if(answerAutherReputation.Upvotes > 0)
+                    {
+                        answerAutherReputation.Upvotes -= 1;
+                    }
+                    if (answerAutherReputation.ReputationScore > 0)
+                    {
+                        answerAutherReputation.ReputationScore -= 1;
+                    }
+                }
+                else
+                {
+                    if (answerAutherReputation.Downvotes > 0)
+                    {
+                        answerAutherReputation.Downvotes -= 1;
+                    }
+                    answerAutherReputation.ReputationScore += 1;
+                }
                 dbContext.Votes.Remove(vote);
             }
             else
             {
-                vote.Type = request.Value == 1 ? VoteType.Upvote : VoteType.Downvote; 
+                vote.Type = request.Value == 1 ? VoteType.Upvote : VoteType.Downvote;
+                if (vote.Type == VoteType.Upvote)
+                {
+                    answerAutherReputation.Upvotes += 1;
+                    answerAutherReputation.ReputationScore += 1;
+                }
+                else
+                {
+                    answerAutherReputation.Downvotes += 1;
+                    if (answerAutherReputation.ReputationScore > 0)
+                    {
+                        answerAutherReputation.ReputationScore -= 1;
+                    }
+                }
             }
         }
 
-        await dbContext.SaveChangesAsync();
         return new Success();
     }
 }
