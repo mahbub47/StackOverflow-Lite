@@ -14,16 +14,17 @@ public class GetQuestionAnswesQueryHandler(
 {
     public async Task<ErrorOr<IEnumerable<AnswerDto>>> Handle(GetQuestionAnswesQuery request, CancellationToken cancellationToken)
     {
-        var question = await dbContext.Questions.Where(q => q.Id == Guid.Parse(request.QuestionId)).FirstOrDefaultAsync();
+        var question = await dbContext.Questions.AsNoTracking().Where(q => q.Id == Guid.Parse(request.QuestionId)).FirstOrDefaultAsync();
         if (question is null) return QuestionErrors.QuestionNotFound;
+        var answers = await dbContext.Answers.AsNoTracking().Where(a => a.QuestionId == question.Id).ToListAsync(cancellationToken);
 
-        var answers = new Collection<AnswerDto>();
+        var responseAnswers = new Collection<AnswerDto>();
 
-        foreach(var answer in question.Answers)
+        foreach(var answer in answers)
         {
             var auther = await userService.GetUserByIdAsync(answer.AutherId.ToString());
             if(auther is null) continue;
-            answers.Add(new AnswerDto
+            responseAnswers.Add(new AnswerDto
             {
                 Id = answer.Id.ToString(),
                 Content = answer.Description,
@@ -34,6 +35,6 @@ public class GetQuestionAnswesQueryHandler(
             });
         }
 
-        return answers;
+        return responseAnswers;
     }
 }

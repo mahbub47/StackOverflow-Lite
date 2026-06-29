@@ -29,7 +29,7 @@ public class AnswerController : BaseApiController
     }
 
     [HttpPatch("/api/questions/{questionId}/answers/{answerId}/accept/{isAccepted:bool}")]
-    public async Task<ActionResult<Success>> AcceptAnswer(
+    public async Task<ActionResult> AcceptAnswer(
         [FromRoute]string questionId, 
         [FromRoute]string answerId, 
         [FromRoute]bool isAccepted)
