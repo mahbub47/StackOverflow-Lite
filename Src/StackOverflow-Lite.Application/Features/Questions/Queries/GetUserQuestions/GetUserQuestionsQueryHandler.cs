@@ -4,6 +4,7 @@ using StackOverflow_Lite.Application.Contracts;
 using StackOverflow_Lite.Application.Core.Abstraction;
 using StackOverflow_Lite.Application.Features.Auth;
 using StackOverflow_Lite.Application.Features.Questions.DTOs;
+using StackOverflow_Lite.Domain.Entities;
 using System.Collections.ObjectModel;
 
 namespace StackOverflow_Lite.Application.Features.Questions.Queries.GetUserQuestions;
@@ -22,11 +23,12 @@ public class GetUserQuestionsQueryHandler(
 
         foreach (var question in questions)
         {
-            var questionTags = question.QuestionTags.Select(q => q.Tag);
+            var questionTags = await dbContext.QuestionTags.AsNoTracking().Where(qt => qt.QuestionId == question.Id).ToListAsync(cancellationToken);
             var listTags = new List<string>();
-            foreach (var tag in questionTags)
+            foreach (var qt in questionTags)
             {
-                listTags.Add(tag.Name);
+                var tag = await dbContext.Tags.AsNoTracking().Where(t => t.Id == qt.TagId).FirstOrDefaultAsync(cancellationToken);
+                listTags.Add(tag?.Name ?? "unknown");
             }
             responseQuestions.Add(new QuestionDto
             (            

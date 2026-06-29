@@ -9,12 +9,12 @@ namespace StackOverflow_Lite.Application.Features.Questions.Queries.GetAllQuesti
 
 public class GetAllQuestionQueryHandler(
     IApplicationDbContext dbContext,
-    IUserService userService) : IQueryHandler<GetAllQuestionQuery, ErrorOr<ICollection<QuestionDto>>>
+    IUserService userService) : IQueryHandler<GetAllQuestionQuery, ErrorOr<IEnumerable<QuestionDto>>>
 {
-    public async Task<ErrorOr<ICollection<QuestionDto>>> Handle(GetAllQuestionQuery request, CancellationToken cancellationToken)
+    public async Task<ErrorOr<IEnumerable<QuestionDto>>> Handle(GetAllQuestionQuery request, CancellationToken cancellationToken)
     {
         var questions = await dbContext.Questions.AsNoTracking().ToListAsync();
-        if (!questions.Any()) return new ErrorOr<ICollection<QuestionDto>>();
+        if (!questions.Any()) return new Collection<QuestionDto>();
 
         var responseQuestions = new Collection<QuestionDto>();
 
