@@ -1,23 +1,42 @@
+using Microsoft.EntityFrameworkCore;
+using StackOverflow_Lite.Application;
+using StackOverflow_Lite.Application.Contracts;
+using StackOverflow_Lite.Host;
+using StackOverflow_Lite.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddInfrastructureServices(builder.Configuration)
+    .AddApplicationServices()
+    .AddPresentationServices()
+    .AddJWTAuthentication(builder.Configuration);
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+app.UserPresentationPipeliine();
+
+using (var scope = app.Services.CreateScope())
 {
-    app.MapOpenApi();
+    var services = scope.ServiceProvider;
+    try
+    {
+        // Replace with your actual DbContext class name
+        var context = services.GetRequiredService<IApplicationDbContext>();
+
+        if (context is DbContext efContext)
+        {
+            Console.WriteLine("Applying pending database migrations...");
+            await efContext.Database.MigrateAsync();
+            Console.WriteLine("Database migrations applied successfully!");
+        }
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "An error occurred while automatically applying migrations.");
+    }
 }
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
 
 app.Run();

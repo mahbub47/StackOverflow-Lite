@@ -1,0 +1,67 @@
+name: stackoverflow-lite
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: stackoverflow-lite-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=${DB_USER:-postgres}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-MyPGServer}
+      - POSTGRES_DB=${DB_NAME:-stackOverflowLite}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - stackoverflow-lite-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: stackoverflow-lite-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionString__DefaultConnection=${DB_CONNECTION_STRING:-Host=postgres;Port=5432;Username=postgres;Password=MyPGServer;Database=stackOverflowLite;}
+      - Redis__ConnectionString=${REDIS_CONNECTION_STRING:-redis:6379}
+      - JwtSettings__Secret=${JWT_SECRET}
+      - JwtSettings__Issuer=${JWT_ISSUER}
+      - JwtSettings__Audience=${JWT_AUDIENCE}
+      - JwtSettings__ExpiryInDays=${JWT_EXPIRY_IN_DAYS}
+    ports:
+      - 7197:8080
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - stackoverflow-lite-network
+  
+  redis:
+    image: redis:7-alpine
+    container_name: stackoverflow-lite-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - stackoverflow-lite-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 5
+    
+networks:
+  stackoverflow-lite-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  redis-data:  
