@@ -21,6 +21,14 @@ public class GetQuestionAnswesQueryHandler(
     {
         using IDbConnection connection = connectionFactory.CreateConnection();
 
+        //string cacheKey = $"questions:Answers:{request.QuestionId}";
+
+        //var cachedAnswers = await cachedService.GetAsync<IEnumerable<AnswerDto>>(cacheKey, cancellationToken);
+        //if(cachedAnswers is not null)
+        //{
+        //    return cachedAnswers.ToList();
+        //}
+
         const string checkQuestionSql = $"SELECT EXISTS(SELECT 1 FROM \"Questions\" WHERE \"Id\" = @QuestionId);";
 
         bool questionExist = await connection.ExecuteScalarAsync<bool>(checkQuestionSql, new { request.QuestionId });
@@ -68,6 +76,8 @@ public class GetQuestionAnswesQueryHandler(
             param: new { request.QuestionId },
             splitOn: "UserId" 
         );
+
+        //await cachedService.SetAsync(cacheKey, result, TimeSpan.FromMinutes(2));
 
         return result.ToList();
     }

@@ -24,6 +24,14 @@ public class GetUserAnswersQueryHandler(
         var user = await userService.GetloginUserAsync();
         if (user is null) return AuthErrors.UnauthorizedError;
 
+        //string cacheKey = $"user:answers:{user.Id}";
+
+        //var cachedAnswers = await cachedService.GetAsync<IEnumerable<AnswerDto>>(cacheKey, cancellationToken);
+        //if (cachedAnswers is not null)
+        //{
+        //    return cachedAnswers.ToList();
+        //}
+
         const string fetchAnswersByUserId = @"
             SELECT 
                 a.""Id"" AS AnswerId, 
@@ -45,6 +53,8 @@ public class GetUserAnswersQueryHandler(
             user,
             answerRow.PostedAt,
             answerRow.Score));
+
+        //await cachedService.SetAsync(cacheKey, responseAnswers, TimeSpan.FromMinutes(2));
 
         return responseAnswers.ToList();
     }

@@ -26,6 +26,12 @@ public class DeleteAnsweCommandHandler(
         if (answer is null) return AnswerErrors.AnswerNotFoundError;
         if (answer.AutherId != user.Id) return AuthErrors.UnauthorizedError;
 
+        //var cacheKey = $"questions:Answers:{answer.QuestionId}";
+        //string cacheUserAnswerKey = $"user:answers:{user.Id}";
+
+        //await cacheService.RemoveAsync(cacheKey, cancellationToken);
+        //await cacheService.RemoveAsync(cacheUserAnswerKey, cancellationToken);
+
         dbContext.Answers.Remove(answer);
         await dbContext.SaveChangesAsync(cancellationToken);
 

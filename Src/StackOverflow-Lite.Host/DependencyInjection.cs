@@ -1,5 +1,7 @@
 ﻿using LogiSphere.Host.OpenApi;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
+using StackOverflow_Lite.Application.Contracts;
 using System.Reflection;
 
 namespace StackOverflow_Lite.Host;
@@ -39,7 +41,7 @@ public static class DependencyInjection
 
             options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
             {
-                [new OpenApiSecuritySchemeReference("Bearer",document)] = [],
+                [new OpenApiSecuritySchemeReference("Bearer", document)] = [],
             });
 
             options.SwaggerDoc("v1", new OpenApiInfo { Title = "My Secure API", Version = "v1" });

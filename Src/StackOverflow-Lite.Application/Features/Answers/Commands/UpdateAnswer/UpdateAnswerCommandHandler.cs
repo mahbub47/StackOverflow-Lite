@@ -27,6 +27,12 @@ public class UpdateAnswerCommandHandler(
         if (answer.AutherId != user.Id) return AuthErrors.UnauthorizedError;
         answer.Description = request.Description;
 
+        //var cacheKey = $"questions:Answers:{answer.QuestionId}";
+        //string cacheUserAnswerKey = $"user:answers:{user.Id}";
+
+        //await cacheService.RemoveAsync(cacheKey, cancellationToken);
+        //await cacheService.RemoveAsync(cacheUserAnswerKey, cancellationToken);
+
         await dbContext.SaveChangesAsync();
 
         return new Updated();

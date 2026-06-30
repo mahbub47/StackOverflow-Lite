@@ -28,6 +28,10 @@ public class DeleteQuestionCommandHandler(
 
         if (question.AutherId != user.Id) return AuthErrors.UnauthorizedError;
 
+        //var cacheKey = $"questions:Answers:{question.Id}";
+
+        //await cacheService.RemoveAsync(cacheKey, cancellationToken);
+
         dbContext.Questions.Remove(question);
         await dbContext.SaveChangesAsync();
 

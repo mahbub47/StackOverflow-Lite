@@ -63,6 +63,12 @@ public class AcceptAnswerCommandHandler(
         }
         answer.IsAccepted = request.IsAccepted;
 
+        //var cacheKey = $"questions:Answers:{request.QuestionId}";
+        //string cacheUserAnswerKey = $"user:answers:{answer.AutherId}";
+
+        //await cacheService.RemoveAsync(cacheKey, cancellationToken);
+        //await cacheService.RemoveAsync(cacheUserAnswerKey, cancellationToken);
+
         return new Success();
     }
 }
