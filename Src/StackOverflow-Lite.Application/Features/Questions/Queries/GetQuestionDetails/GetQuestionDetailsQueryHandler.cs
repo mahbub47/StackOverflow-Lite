@@ -18,10 +18,9 @@ public class GetQuestionDetailsQueryHandler(
 {
     public async Task<ErrorOr<QuestionDto>> Handle(GetQuestionDetailsQuery request, CancellationToken cancellationToken)
     {
-        var questionId = Guid.TryParse(request.QuestionId, out var result);
         var question = await dbContext.Questions
                                       .AsNoTracking()
-                                      .Where(q => q.Id == result)
+                                      .Where(q => q.Id == request.QuestionId)
                                       .FirstOrDefaultAsync(cancellationToken);
         if (question is null) return QuestionErrors.QuestionNotFound;
 

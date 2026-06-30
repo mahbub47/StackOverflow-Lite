@@ -7,4 +7,4 @@ namespace StackOverflow_Lite.Application.Features.Answers.Commands.DeleteAnswer;
 /// Command for Deleting and answer by the auther
 /// </summary>
 /// <param name="AnswerId"></param>
-public record DeleteAnsweCommand(string AnswerId) : ICommand<ErrorOr<Deleted>>;
+public record DeleteAnsweCommand(Guid AnswerId) : ICommand<ErrorOr<Deleted>>;

@@ -25,7 +25,7 @@ public class AnswerController : BaseApiController
     /// <param name="request">The data for the answer to create.</param>
     /// <returns>An ActionResult containing the created answer.</returns>
     [HttpPost("/api/questions/{questionId}/answers")]
-    public async Task<ActionResult<AnswerDto>> CreateAnswer([FromRoute] string questionId, [FromBody] CreateAnswerDto request)
+    public async Task<ActionResult<AnswerDto>> CreateAnswer([FromRoute]Guid questionId, [FromBody] CreateAnswerDto request)
     {
         var command = new PostAnswerCommand(questionId, request.Description);
         return ToActionResult(await Mediator.Send(command));
@@ -37,7 +37,7 @@ public class AnswerController : BaseApiController
     /// <param name="questionId">The unique identifier of the question.</param>
     /// <returns>A collection of answer data transfer objects for the specified question.</returns>
     [HttpGet("/api/questions/{questionId}/answers")]
-    public async Task<ActionResult<IEnumerable<AnswerDto>>> GetQuestionAnswers(string questionId)
+    public async Task<ActionResult<IEnumerable<AnswerDto>>> GetQuestionAnswers([FromRoute]Guid questionId)
     {
         var request = new GetQuestionAnswesQuery(questionId);
         return ToActionResult(await Mediator.Send(request));
@@ -52,8 +52,8 @@ public class AnswerController : BaseApiController
     /// <returns>An ActionResult indicating the outcome of the operation.</returns>
     [HttpPatch("/api/questions/{questionId}/answers/{answerId}/accept/{isAccepted:bool}")]
     public async Task<ActionResult> AcceptAnswer(
-        [FromRoute]string questionId, 
-        [FromRoute]string answerId, 
+        [FromRoute]Guid questionId, 
+        [FromRoute]Guid answerId, 
         [FromRoute]bool isAccepted)
     {
         var command = new AcceptAnswerCommand(questionId, answerId, isAccepted);
@@ -67,7 +67,7 @@ public class AnswerController : BaseApiController
     /// <param name="request">The data transfer object containing updated answer details.</param>
     /// <returns>An ActionResult indicating the outcome of the update operation.</returns>
     [HttpPatch("{answerId}")]
-    public async Task<ActionResult> UpdateAnswer([FromRoute]string answerId, [FromBody]UpdateAnswerDto request)
+    public async Task<ActionResult> UpdateAnswer([FromRoute]Guid answerId, [FromBody]UpdateAnswerDto request)
     {
         var command = new UpdateAnswerCommand(answerId, request.Descriotion);
         return ToActionResult(await Mediator.Send(command));
@@ -79,7 +79,7 @@ public class AnswerController : BaseApiController
     /// <param name="answerId">The unique identifier of the answer to delete.</param>
     /// <returns>An ActionResult indicating the outcome of the delete operation.</returns>
     [HttpDelete("{answerId}")]
-    public async Task<ActionResult> DeleteAnswer([FromRoute]string answerId)
+    public async Task<ActionResult> DeleteAnswer([FromRoute]Guid answerId)
     {
         var command = new DeleteAnsweCommand(answerId);
         return ToActionResult(await Mediator.Send(command));

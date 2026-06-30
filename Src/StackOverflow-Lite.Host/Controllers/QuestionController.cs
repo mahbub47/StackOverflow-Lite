@@ -57,7 +57,7 @@ public class QuestionController : BaseApiController
     /// <param name="questionId">The unique identifier of the question.</param>
     /// <returns>An ActionResult containing the question details.</returns>
     [HttpGet("{questionId}")]
-    public async Task<ActionResult<QuestionDto>> GetQuestion([FromRoute] string questionId)
+    public async Task<ActionResult<QuestionDto>> GetQuestion([FromRoute]Guid questionId)
     {
         var request = new GetQuestionDetailsQuery(questionId);
         return ToActionResult(await Mediator.Send(request));
@@ -70,7 +70,7 @@ public class QuestionController : BaseApiController
     /// <param name="questionId">The unique identifier of the question to update.</param>
     /// <returns>An ActionResult indicating the outcome of the update operation.</returns>
     [HttpPatch("{questionId}")]
-    public async Task<ActionResult> UpdateQuestion([FromBody]UpdateQuestionDto request, [FromRoute] string questionId)
+    public async Task<ActionResult> UpdateQuestion([FromBody]UpdateQuestionDto request, [FromRoute]Guid questionId)
     {
         var command = new UpdateQuestionCommand(questionId, request.Title, request.Description);
         return ToActionResult(await Mediator.Send(command));
@@ -82,7 +82,7 @@ public class QuestionController : BaseApiController
     /// <param name="questionId">The unique identifier of the question to delete.</param>
     /// <returns>An ActionResult indicating the outcome of the delete operation.</returns>
     [HttpDelete("{questionId}")]
-    public async Task<ActionResult> DeleteQuestion(string questionId)
+    public async Task<ActionResult> DeleteQuestion(Guid questionId)
     {
         var request = new DeleteQuestionCommand(questionId);
         return ToActionResult(await Mediator.Send(request));

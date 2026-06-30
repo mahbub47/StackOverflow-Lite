@@ -8,4 +8,4 @@ namespace StackOverflow_Lite.Application.Features.Questions.Queries.GetQuestionD
 /// Query for fetching details of a specific question
 /// </summary>
 /// <param name="QuestionId"></param>
-public record GetQuestionDetailsQuery(string QuestionId) : IQuery<ErrorOr<QuestionDto>>;
+public record GetQuestionDetailsQuery(Guid QuestionId) : IQuery<ErrorOr<QuestionDto>>;

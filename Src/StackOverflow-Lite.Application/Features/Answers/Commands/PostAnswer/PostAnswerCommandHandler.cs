@@ -21,9 +21,8 @@ public class PostAnswerCommandHandler(
 {
     public async Task<ErrorOr<AnswerDto>> Handle(PostAnswerCommand request, CancellationToken cancellationToken)
     {
-        var questionId = Guid.TryParse(request.QuestionId, out var result) ? result : Guid.Empty;
         var question = await dbContext.Questions
-                                      .Where(q => q.Id == questionId)
+                                      .Where(q => q.Id == request.QuestionId)
                                       .FirstOrDefaultAsync(cancellationToken);
         if (question is null) return QuestionErrors.QuestionNotFound;
 

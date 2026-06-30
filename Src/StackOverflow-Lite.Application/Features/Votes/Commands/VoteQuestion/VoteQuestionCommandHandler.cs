@@ -22,14 +22,22 @@ public class VoteQuestionCommandHandler(
     {
         var user = await userService.GetloginUserAsync();
         if (user is null) return AuthErrors.UnauthorizedError;
-        var question = await dbContext.Questions.AsNoTracking().Where(q => q.Id == Guid.Parse(request.QuestionId)).FirstOrDefaultAsync();
+
+        var question = await dbContext.Questions
+                                      .AsNoTracking()
+                                      .Where(q => q.Id == request.QuestionId)
+                                      .FirstOrDefaultAsync(cancellationToken);
         if (question is null) return QuestionErrors.QuestionNotFound;
         if (question.AutherId == user.Id) return AuthErrors.UnauthorizedError;
-        var vote = await dbContext.Votes.Where(v => (v.QuestionId == question.Id) && (v.UserId == user.Id))
-                                        .FirstOrDefaultAsync(cancellationToken);
+
+        var vote = await dbContext.Votes
+                                  .Where(v => (v.QuestionId == question.Id) && (v.UserId == user.Id))
+                                  .FirstOrDefaultAsync(cancellationToken);
 
         var questionAuther = await userService.GetUserByIdAsync(question.AutherId.ToString());
-        var questionAutherReputation = await dbContext.UserReputations.Where(ur => ur.UserId == questionAuther.Id).FirstAsync(cancellationToken);
+        var questionAutherReputation = await dbContext.UserReputations
+                                                      .Where(ur => ur.UserId == questionAuther.Id)
+                                                      .FirstAsync(cancellationToken);
 
         if(vote is null)
         {

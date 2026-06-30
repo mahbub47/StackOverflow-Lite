@@ -18,9 +18,8 @@ public class UpdateQuestionCommandHandler(
 {
     public async Task<ErrorOr<Updated>> Handle(UpdateQuestionCommand request, CancellationToken cancellationToken)
     {
-        var questionId = Guid.TryParse(request.QuestionId, out var result) ? result : Guid.Empty;
         var question = await dbContext.Questions
-                                      .Where(q => q.Id == questionId)
+                                      .Where(q => q.Id == request.QuestionId)
                                       .FirstOrDefaultAsync(cancellationToken);
         if (question is null) return QuestionErrors.QuestionNotFound;
 

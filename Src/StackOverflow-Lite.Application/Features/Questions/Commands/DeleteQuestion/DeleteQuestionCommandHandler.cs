@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using StackOverflow_Lite.Application.Contracts;
 using StackOverflow_Lite.Application.Core.Abstraction;
+using StackOverflow_Lite.Application.Features.Auth;
 using StackOverflow_Lite.Application.Features.User;
 
 namespace StackOverflow_Lite.Application.Features.Questions.Commands.DeleteQuestion;
@@ -20,8 +21,12 @@ public class DeleteQuestionCommandHandler(
         var user = await userService.GetloginUserAsync();
         if (user is null) return UserErrors.UserNotFound;
 
-        var question = await dbContext.Questions.Where(q => q.AutherId == user.Id).FirstOrDefaultAsync();
+        var question = await dbContext.Questions
+                                      .Where(q => q.Id == request.QuestionId)
+                                      .FirstOrDefaultAsync(cancellationToken);
         if (question is null) return QuestionErrors.QuestionNotFound;
+
+        if (question.AutherId != user.Id) return AuthErrors.UnauthorizedError;
 
         dbContext.Questions.Remove(question);
         await dbContext.SaveChangesAsync();

@@ -21,7 +21,7 @@ public class GetQuestionAnswesQueryHandler(
     {
         var question = await dbContext.Questions
                                       .AsNoTracking()
-                                      .Where(q => q.Id == Guid.Parse(request.QuestionId))
+                                      .Where(q => q.Id == request.QuestionId)
                                       .FirstOrDefaultAsync(cancellationToken);
         if (question is null) return QuestionErrors.QuestionNotFound;
         var answers = await dbContext.Answers

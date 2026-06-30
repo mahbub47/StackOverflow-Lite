@@ -10,5 +10,5 @@ namespace StackOverflow_Lite.Application.Features.Votes.Commands.VoteAnswer;
 /// <param name="AnswerId"></param>
 /// <param name="Value"></param>
 public record VoteAnswerCommand(
-    string AnswerId, 
+    Guid AnswerId, 
     int Value) : ICommand<ErrorOr<Success>>, ITransactionalCommand;

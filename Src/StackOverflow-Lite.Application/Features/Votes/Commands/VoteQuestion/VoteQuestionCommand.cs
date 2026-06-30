@@ -9,4 +9,4 @@ namespace StackOverflow_Lite.Application.Features.Votes.Commands.VoteQuestion;
 /// </summary>
 /// <param name="QuestionId"></param>
 /// <param name="Value"></param>
-public record VoteQuestionCommand(string QuestionId, int Value) : ICommand<ErrorOr<Success>>, ITransactionalCommand;
+public record VoteQuestionCommand(Guid QuestionId, int Value) : ICommand<ErrorOr<Success>>, ITransactionalCommand;

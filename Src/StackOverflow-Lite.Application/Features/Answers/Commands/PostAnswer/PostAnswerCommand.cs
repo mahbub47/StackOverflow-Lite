@@ -9,4 +9,4 @@ namespace StackOverflow_Lite.Application.Features.Answers.Commands.PostAnswer;
 /// </summary>
 /// <param name="QuestionId"></param>
 /// <param name="Description"></param>
-public record PostAnswerCommand(string QuestionId, string Description) : ICommand<ErrorOr<AnswerDto>>;
+public record PostAnswerCommand(Guid QuestionId, string Description) : ICommand<ErrorOr<AnswerDto>>;

@@ -21,7 +21,7 @@ public class VoteController : BaseApiController
     /// <returns>An ActionResult indicating the outcome of the operation.</returns>
     [HttpPost("question/{questionId}")]
     public async Task<ActionResult> VoteQuestion(
-        [FromRoute]string questionId,
+        [FromRoute]Guid questionId,
         [FromBody]VoteDto request)
     {
         var command = new VoteQuestionCommand(questionId, request.Vote);
@@ -36,7 +36,7 @@ public class VoteController : BaseApiController
     /// <returns>An HTTP response indicating the result of the vote operation.</returns>
     [HttpPost("answer/{answerId}")]
     public async Task<ActionResult> VoteAnswer(
-        [FromRoute] string answerId,
+        [FromRoute]Guid answerId,
         [FromBody] VoteDto request)
     {
         var command = new VoteAnswerCommand(answerId, request.Vote);
@@ -49,7 +49,7 @@ public class VoteController : BaseApiController
     /// <param name="questionId">The unique identifier of the question.</param>
     /// <returns>An ActionResult containing the total vote count for the question.</returns>
     [HttpGet("question/{questionId}")]
-    public async Task<ActionResult<int>> GetQuestionVotes([FromRoute] string questionId)
+    public async Task<ActionResult<int>> GetQuestionVotes([FromRoute] Guid questionId)
     {
         var command = new GetQuestionVotesQuery(questionId);
         return ToActionResult(await Mediator.Send(command));
@@ -61,7 +61,7 @@ public class VoteController : BaseApiController
     /// <param name="answerId">The unique identifier of the answer.</param>
     /// <returns>An ActionResult containing the vote count for the answer.</returns>
     [HttpGet("answer/{answerId}")]
-    public async Task<ActionResult<int>> GetAnswerVotes([FromRoute] string answerId)
+    public async Task<ActionResult<int>> GetAnswerVotes([FromRoute]Guid answerId)
     {
         var command = new GetAnswerVotesQuery(answerId);
         return ToActionResult(await Mediator.Send(command));

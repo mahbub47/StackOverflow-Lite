@@ -9,6 +9,6 @@ public class DeleteQuestionCommandValidator : AbstractValidator<DeleteQuestionCo
 {
     public DeleteQuestionCommandValidator()
     {
-        RuleFor(x => x.questionId).NotEmpty();
+        RuleFor(x => x.QuestionId).NotEmpty();
     }
 }

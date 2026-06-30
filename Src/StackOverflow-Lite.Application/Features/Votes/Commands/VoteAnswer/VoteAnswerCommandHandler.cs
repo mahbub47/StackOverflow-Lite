@@ -23,18 +23,22 @@ public class VoteAnswerCommandHandler(
         var user = await userService.GetloginUserAsync();
         if (user is null) return AuthErrors.UnauthorizedError;
 
-        var answer = await dbContext.Answers.AsNoTracking()
-                                            .Where(a => a.Id == Guid.Parse(request.AnswerId))
-                                            .FirstOrDefaultAsync(cancellationToken);
+        var answer = await dbContext.Answers
+                                    .AsNoTracking()
+                                    .Where(a => a.Id == request.AnswerId)
+                                    .FirstOrDefaultAsync(cancellationToken);
 
         if (answer is null) return AnswerErrors.AnswerNotFoundError;
         if (answer.AutherId == user.Id) return AuthErrors.UnauthorizedError;
 
-        var vote = await dbContext.Votes.Where(v => (v.AnswerId == answer.Id) && (v.UserId == user.Id))
-                                        .FirstOrDefaultAsync (cancellationToken);
+        var vote = await dbContext.Votes
+                                  .Where(v => (v.AnswerId == answer.Id) && (v.UserId == user.Id))
+                                  .FirstOrDefaultAsync (cancellationToken);
 
         var answerAuther = await userService.GetUserByIdAsync(answer.AutherId.ToString());
-        var answerAutherReputation = await dbContext.UserReputations.Where(ur => ur.UserId == answerAuther.Id).FirstAsync(cancellationToken);
+        var answerAutherReputation = await dbContext.UserReputations
+                                                    .Where(ur => ur.UserId == answerAuther.Id)
+                                                    .FirstAsync(cancellationToken);
 
         if(vote is null)
         {

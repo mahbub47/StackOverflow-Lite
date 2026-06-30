@@ -8,4 +8,4 @@ namespace StackOverflow_Lite.Application.Features.Answers.Commands.UpdateAnswer;
 /// </summary>
 /// <param name="AnswerId"></param>
 /// <param name="Description"></param>
-public record UpdateAnswerCommand(string AnswerId, string Description) : ICommand<ErrorOr<Updated>>;
+public record UpdateAnswerCommand(Guid AnswerId, string Description) : ICommand<ErrorOr<Updated>>;

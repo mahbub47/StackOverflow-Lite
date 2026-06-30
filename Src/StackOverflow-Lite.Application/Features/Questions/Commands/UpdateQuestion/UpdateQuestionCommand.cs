@@ -11,6 +11,6 @@ namespace StackOverflow_Lite.Application.Features.Questions.Commands.UpdateQuest
 /// <param name="Title"></param>
 /// <param name="Description"></param>
 public record UpdateQuestionCommand(
-    string QuestionId, 
+    Guid QuestionId, 
     string Title, 
     string Description) : ICommand<ErrorOr<Updated>>;

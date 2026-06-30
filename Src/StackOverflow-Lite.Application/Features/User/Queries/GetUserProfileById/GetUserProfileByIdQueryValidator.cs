@@ -9,6 +9,6 @@ public class GetUserProfileByIdQueryValidator : AbstractValidator<GetUserProfile
 {
     public GetUserProfileByIdQueryValidator()
     {
-        RuleFor(x => x.id).NotEmpty();
+        RuleFor(x => x.UserId).NotEmpty();
     }
 }

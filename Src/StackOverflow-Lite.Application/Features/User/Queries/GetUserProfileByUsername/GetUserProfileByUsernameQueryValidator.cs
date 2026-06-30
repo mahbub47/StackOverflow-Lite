@@ -9,6 +9,6 @@ public class GetUserProfileByUsernameQueryValidator : AbstractValidator<GetUserP
 {
     public GetUserProfileByUsernameQueryValidator()
     {
-        RuleFor(x => x.username).NotEmpty();
+        RuleFor(x => x.Username).NotEmpty();
     }
 }

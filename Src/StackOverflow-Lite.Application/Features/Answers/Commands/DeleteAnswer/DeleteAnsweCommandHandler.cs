@@ -21,7 +21,7 @@ public class DeleteAnsweCommandHandler(
         if (user is null) return AuthErrors.UnauthorizedError;
 
         var answer = await dbContext.Answers
-                                    .Where(a => a.Id == Guid.Parse(request.AnswerId))
+                                    .Where(a => a.Id == request.AnswerId)
                                     .FirstOrDefaultAsync(cancellationToken);
         if (answer is null) return AnswerErrors.AnswerNotFoundError;
         if (answer.AutherId != user.Id) return AuthErrors.UnauthorizedError;

@@ -8,4 +8,4 @@ namespace StackOverflow_Lite.Application.Features.User.Queries.GetUserProfileByU
 /// Query for fetching user profile by username
 /// </summary>
 /// <param name="username"></param>
-public record GetUserProfileByUsernameQuery(string username) : IQuery<ErrorOr<UserProfileDto>>;
+public record GetUserProfileByUsernameQuery(string Username) : IQuery<ErrorOr<UserProfileDto>>;

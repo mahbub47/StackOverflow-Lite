@@ -14,11 +14,14 @@ public class GetAnswerVotesQueryHandler(IApplicationDbContext dbContext) : IQuer
 {
     public async Task<ErrorOr<int>> Handle(GetAnswerVotesQuery request, CancellationToken cancellationToken)
     {
-        var answer = await dbContext.Answers.AsNoTracking()
-                                                .Where(a => a.Id == Guid.Parse(request.AnswerId))
-                                                .FirstOrDefaultAsync(cancellationToken);
+        var answer = await dbContext.Answers
+                                    .AsNoTracking()
+                                    .Where(a => a.Id == request.AnswerId)
+                                    .FirstOrDefaultAsync(cancellationToken);
         if (answer is null) return AnswerErrors.AnswerNotFoundError;
-        var votes = await dbContext.Votes.Where(v => v.AnswerId == answer.Id).ToListAsync(cancellationToken);
+        var votes = await dbContext.Votes
+                                   .Where(v => v.AnswerId == answer.Id)
+                                   .ToListAsync(cancellationToken);
         if (votes is null) return 0;
 
         return votes.Count;

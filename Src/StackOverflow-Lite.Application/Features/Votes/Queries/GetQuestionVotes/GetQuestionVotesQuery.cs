@@ -7,4 +7,4 @@ namespace StackOverflow_Lite.Application.Features.Votes.Queries.GetQuestionVotes
 /// Query for fetching vote count of a question
 /// </summary>
 /// <param name="QuestionId"></param>
-public record GetQuestionVotesQuery(string QuestionId) : IQuery<ErrorOr<int>>;
+public record GetQuestionVotesQuery(Guid QuestionId) : IQuery<ErrorOr<int>>;

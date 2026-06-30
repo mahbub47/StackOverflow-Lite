@@ -11,6 +11,6 @@ namespace StackOverflow_Lite.Application.Features.Answers.Commands.AcceptAnswer;
 /// <param name="AnswerId"></param>
 /// <param name="IsAccepted"></param>
 public record AcceptAnswerCommand(
-    string QuestionId, 
-    string AnswerId, 
+    Guid QuestionId, 
+    Guid AnswerId, 
     bool IsAccepted) : ICommand<ErrorOr<Success>>, ITransactionalCommand;

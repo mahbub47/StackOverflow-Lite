@@ -17,7 +17,7 @@ public class GetUserProfileByUsernameQueryHandler(
 {
     public async Task<ErrorOr<UserProfileDto>> Handle(GetUserProfileByUsernameQuery request, CancellationToken cancellationToken)
     {
-        var user = await userService.GetUserByUsernameAsync(request.username);
+        var user = await userService.GetUserByUsernameAsync(request.Username);
         if (user is null) return UserErrors.UserNotFound;
 
         var userReputation = await dbContext.UserReputations

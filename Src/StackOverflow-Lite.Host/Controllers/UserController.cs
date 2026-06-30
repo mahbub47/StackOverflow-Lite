@@ -14,12 +14,12 @@ public class UserController : BaseApiController
     /// <summary>
     /// Retrieves a user profile by user identifier.
     /// </summary>
-    /// <param name="id">The unique identifier of the user.</param>
+    /// <param name="userId">The unique identifier of the user.</param>
     /// <returns>An ActionResult containing the user profile data.</returns>
-    [HttpGet("{id}")]
-    public async Task<ActionResult<UserProfileDto>> GetUserProfile([FromRoute]string id)
+    [HttpGet("{userId}")]
+    public async Task<ActionResult<UserProfileDto>> GetUserProfile([FromRoute]Guid userId)
     {
-        var request = new GetUserProfileByIdQuery(id);
+        var request = new GetUserProfileByIdQuery(userId);
         return ToActionResult(await Mediator.Send(request));
     }
 
@@ -29,7 +29,7 @@ public class UserController : BaseApiController
     /// <param name="username">The username of the user whose profile is requested.</param>
     /// <returns>An ActionResult containing the user profile data.</returns>
     [HttpGet("profile/{username}")]
-    public async Task<ActionResult<UserProfileDto>> GetUserProfileByName([FromRoute] string username)
+    public async Task<ActionResult<UserProfileDto>> GetUserProfileByName([FromRoute]string username)
     {
         var request = new GetUserProfileByUsernameQuery(username);
         return ToActionResult(await Mediator.Send(request));

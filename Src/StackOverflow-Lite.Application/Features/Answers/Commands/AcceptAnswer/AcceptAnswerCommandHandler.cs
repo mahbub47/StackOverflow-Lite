@@ -23,19 +23,19 @@ public class AcceptAnswerCommandHandler(
 
         var question = await dbContext.Questions
                                       .AsNoTracking()
-                                      .Where(q => q.Id == Guid.Parse(request.QuestionId))
+                                      .Where(q => q.Id == request.QuestionId)
                                       .FirstOrDefaultAsync(cancellationToken);
         if (question is null) return QuestionErrors.QuestionNotFound;
         if (question.AutherId != user.Id) return AuthErrors.UnauthorizedError;
 
         var acceptedAnswers = await dbContext.Answers
                                              .AsNoTracking()
-                                             .Where(a => a.QuestionId == Guid.Parse(request.QuestionId) && a.IsAccepted == true)
+                                             .Where(a => a.QuestionId == request.QuestionId && a.IsAccepted == true)
                                              .ToListAsync(cancellationToken);
         if (acceptedAnswers.Count > 0) return AnswerErrors.MoreThanOneAcceptedAnswerError;
 
 
-        var answer = await dbContext.Answers.Where(a => a.Id == Guid.Parse(request.AnswerId))
+        var answer = await dbContext.Answers.Where(a => a.Id == request.AnswerId)
                                             .FirstOrDefaultAsync(cancellationToken);
         if (answer is null) return AnswerErrors.AnswerNotFoundError;
         if (answer.AutherId == user.Id) return AnswerErrors.CannotAcceptOwnAnswerError;
