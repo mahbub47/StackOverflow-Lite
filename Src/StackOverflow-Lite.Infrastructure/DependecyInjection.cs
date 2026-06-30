@@ -5,6 +5,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using StackOverflow_Lite.Application.Contracts;
+using StackOverflow_Lite.Infrastructure.Dapper;
 using StackOverflow_Lite.Infrastructure.HttpContextResolver;
 using StackOverflow_Lite.Infrastructure.Intrfaces;
 using StackOverflow_Lite.Infrastructure.Jwt;
@@ -43,6 +44,8 @@ public static class DependecyInjection
         services.AddIdentity<ApplicationUser, IdentityRole<Guid>>()
             .AddEntityFrameworkStores<ApplicationDbContext>()
             .AddDefaultTokenProviders();
+
+        services.AddTransient<ISqlConnectionFactory, SqlConnectionFactory>();
 
         return services;
     }
