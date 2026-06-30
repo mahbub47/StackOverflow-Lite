@@ -5,6 +5,10 @@ using ErrorOr;
 
 namespace StackOverflow_Lite.Application.Features.Auth.Commands.UserLogin;
 
+/// <summary>
+/// CommandHandler for user login command
+/// </summary>
+/// <param name="userService"></param>
 public class UserLoginCommandHandler(IUserService userService) : ICommandHandler<UserLoginCommand, ErrorOr<UserLoginDto>>
 {
     public async Task<ErrorOr<UserLoginDto>> Handle(UserLoginCommand request, CancellationToken cancellationToken)

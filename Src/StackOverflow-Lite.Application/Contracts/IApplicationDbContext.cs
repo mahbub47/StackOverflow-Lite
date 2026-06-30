@@ -3,6 +3,9 @@ using StackOverflow_Lite.Domain.Entities;
 
 namespace StackOverflow_Lite.Application.Contracts;
 
+/// <summary>
+/// This interface represents the contract between application layer to EF Core DbContext
+/// </summary>
 public interface IApplicationDbContext
 {
     public DbSet<Question> Questions { get; set; }

@@ -4,6 +4,9 @@ using StackOverflow_Lite.Domain.Entities;
 
 namespace StackOverflow_Lite.Infrastructure.Persistance.Configuration;
 
+/// <summary>
+/// Entity Configuration for UserReputation Entity
+/// </summary>
 public class UserReputationConfiguration : IEntityTypeConfiguration<UserReputation>
 {
     public void Configure(EntityTypeBuilder<UserReputation> builder)

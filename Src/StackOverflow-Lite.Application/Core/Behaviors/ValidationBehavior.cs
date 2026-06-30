@@ -4,6 +4,11 @@ using MediatR;
 
 namespace StackOverflow_Lite.Application.Core.Behaviors;
 
+/// <summary>
+/// This is a PipelineBehavior class that handle FluentValidation logic for every request
+/// </summary>
+/// <typeparam name="TRequest"></typeparam>
+/// <typeparam name="TResponse"></typeparam>
 public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
     where TRequest : notnull
 {

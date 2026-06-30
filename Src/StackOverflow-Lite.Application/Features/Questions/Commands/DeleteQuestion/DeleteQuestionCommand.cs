@@ -4,4 +4,8 @@ using ErrorOr;
 
 namespace StackOverflow_Lite.Application.Features.Questions.Commands.DeleteQuestion;
 
-public record DeleteQuestionCommand(string questionId) : ICommand<ErrorOr<Deleted>>;
+/// <summary>
+/// Command for deleting a question
+/// </summary>
+/// <param name="questionId"></param>
+public record DeleteQuestionCommand(Guid QuestionId) : ICommand<ErrorOr<Deleted>>;

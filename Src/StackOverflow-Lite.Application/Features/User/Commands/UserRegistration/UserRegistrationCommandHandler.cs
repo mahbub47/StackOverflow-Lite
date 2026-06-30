@@ -7,6 +7,11 @@ using StackOverflow_Lite.Domain.Entities;
 
 namespace StackOverflow_Lite.Application.Features.User.Commands.UserRegistration;
 
+/// <summary>
+/// Command Handler for user registration
+/// </summary>
+/// <param name="dbContext"></param>
+/// <param name="userService"></param>
 public class UserRegistrationCommandHandler(
     IApplicationDbContext dbContext,
     IUserService userService) : ICommandHandler<UserRegistrationCommand, ErrorOr<UserDto>>
@@ -34,7 +39,6 @@ public class UserRegistrationCommandHandler(
         };
 
         await dbContext.UserReputations.AddAsync(userReputation);
-        await dbContext.SaveChangesAsync();
 
         return new UserDto(user.Id, user.FirstName, user.LastName, user.Email, user.UserName);
     }

@@ -3,7 +3,7 @@
 namespace StackOverflow_Lite.Application.Contracts;
 
 /// <summary>
-/// This inter face define contact for the Identity User Service that provide user CRUD operation.
+/// This interface define contact for the Identity User Service that provide user CRUD operation.
 /// </summary>
 public interface IUserService
 {

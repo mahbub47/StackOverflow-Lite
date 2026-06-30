@@ -2,6 +2,9 @@
 
 namespace StackOverflow_Lite.Application.Features.Votes.Commands.VoteAnswer;
 
+/// <summary>
+/// validator for VoteAnswerCommand
+/// </summary>
 public class VoteAnswerCommandValidator : AbstractValidator<VoteAnswerCommand>
 {
     public VoteAnswerCommandValidator()

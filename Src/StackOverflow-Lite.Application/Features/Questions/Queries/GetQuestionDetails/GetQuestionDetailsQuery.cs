@@ -4,4 +4,8 @@ using StackOverflow_Lite.Application.Features.Questions.DTOs;
 
 namespace StackOverflow_Lite.Application.Features.Questions.Queries.GetQuestionDetails;
 
-public record GetQuestionDetailsQuery(string QuestionId) : IQuery<ErrorOr<QuestionDto>>;
+/// <summary>
+/// Query for fetching details of a specific question
+/// </summary>
+/// <param name="QuestionId"></param>
+public record GetQuestionDetailsQuery(Guid QuestionId) : IQuery<ErrorOr<QuestionDto>>;

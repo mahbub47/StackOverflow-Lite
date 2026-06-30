@@ -2,6 +2,9 @@
 
 namespace StackOverflow_Lite.Application.Features.Questions.Queries.GetQuestionsByTags;
 
+/// <summary>
+/// validator for the GetQuestionByTagsQuery
+/// </summary>
 public class GetQuestionByTagsQueryValidator : AbstractValidator<GetQuestionByTagsQuery>
 {
     public GetQuestionByTagsQueryValidator()

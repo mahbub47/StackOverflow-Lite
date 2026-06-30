@@ -9,6 +9,11 @@ using StackOverflow_Lite.Domain.Enums;
 
 namespace StackOverflow_Lite.Application.Features.Votes.Commands.VoteQuestion;
 
+/// <summary>
+/// CommandHandler for voting a question
+/// </summary>
+/// <param name="dbContext"></param>
+/// <param name="userService"></param>
 public class VoteQuestionCommandHandler(
     IApplicationDbContext dbContext,
     IUserService userService) : ICommandHandler<VoteQuestionCommand, ErrorOr<Success>>
@@ -17,14 +22,22 @@ public class VoteQuestionCommandHandler(
     {
         var user = await userService.GetloginUserAsync();
         if (user is null) return AuthErrors.UnauthorizedError;
-        var question = await dbContext.Questions.AsNoTracking().Where(q => q.Id == Guid.Parse(request.QuestionId)).FirstOrDefaultAsync();
+
+        var question = await dbContext.Questions
+                                      .AsNoTracking()
+                                      .Where(q => q.Id == request.QuestionId)
+                                      .FirstOrDefaultAsync(cancellationToken);
         if (question is null) return QuestionErrors.QuestionNotFound;
         if (question.AutherId == user.Id) return AuthErrors.UnauthorizedError;
-        var vote = await dbContext.Votes.Where(v => (v.QuestionId == question.Id) && (v.UserId == user.Id))
-                                        .FirstOrDefaultAsync(cancellationToken);
+
+        var vote = await dbContext.Votes
+                                  .Where(v => (v.QuestionId == question.Id) && (v.UserId == user.Id))
+                                  .FirstOrDefaultAsync(cancellationToken);
 
         var questionAuther = await userService.GetUserByIdAsync(question.AutherId.ToString());
-        var questionAutherReputation = await dbContext.UserReputations.Where(ur => ur.UserId == questionAuther.Id).FirstAsync(cancellationToken);
+        var questionAutherReputation = await dbContext.UserReputations
+                                                      .Where(ur => ur.UserId == questionAuther.Id)
+                                                      .FirstAsync(cancellationToken);
 
         if(vote is null)
         {
@@ -95,7 +108,6 @@ public class VoteQuestionCommandHandler(
             }
         }
 
-        await dbContext.SaveChangesAsync();
         return new Success();
     }
 }

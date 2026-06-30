@@ -3,4 +3,8 @@ using ErrorOr;
 
 namespace StackOverflow_Lite.Application.Features.Votes.Queries.GetAnswerVotes;
 
-public record GetAnswerVotesQuery(string AnswerId) : IQuery<ErrorOr<int>>;
+/// <summary>
+/// Query for fetching vote count for an answer
+/// </summary>
+/// <param name="AnswerId"></param>
+public record GetAnswerVotesQuery(Guid AnswerId) : IQuery<ErrorOr<int>>;

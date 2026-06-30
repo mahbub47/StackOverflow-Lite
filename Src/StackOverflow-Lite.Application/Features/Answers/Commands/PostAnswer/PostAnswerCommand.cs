@@ -4,4 +4,9 @@ using StackOverflow_Lite.Application.Features.Answers.DTOs;
 
 namespace StackOverflow_Lite.Application.Features.Answers.Commands.PostAnswer;
 
-public record PostAnswerCommand(string QuestionId, string Description) : ICommand<ErrorOr<AnswerDto>>;
+/// <summary>
+/// Command for posting an answer
+/// </summary>
+/// <param name="QuestionId"></param>
+/// <param name="Description"></param>
+public record PostAnswerCommand(Guid QuestionId, string Description) : ICommand<ErrorOr<AnswerDto>>;

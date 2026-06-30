@@ -1,9 +1,14 @@
 ﻿using LogiSphere.Host.OpenApi;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
+using StackOverflow_Lite.Application.Contracts;
 using System.Reflection;
 
 namespace StackOverflow_Lite.Host;
 
+/// <summary>
+/// Separating DI registration for the presentation layer from the program.cs file
+/// </summary>
 public static class DependencyInjection
 {
     public static IServiceCollection AddPresentationServices(this IServiceCollection Services)
@@ -36,7 +41,7 @@ public static class DependencyInjection
 
             options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
             {
-                [new OpenApiSecuritySchemeReference("Bearer",document)] = [],
+                [new OpenApiSecuritySchemeReference("Bearer", document)] = [],
             });
 
             options.SwaggerDoc("v1", new OpenApiInfo { Title = "My Secure API", Version = "v1" });

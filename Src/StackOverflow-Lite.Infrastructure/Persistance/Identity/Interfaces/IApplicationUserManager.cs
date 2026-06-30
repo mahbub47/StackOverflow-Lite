@@ -2,6 +2,9 @@
 
 namespace StackOverflow_Lite.Infrastructure.Persistance.Identity.Interfaces;
 
+/// <summary>
+/// Interface for decaoupling usermanager from the infrastructure layer by DIP
+/// </summary>
 public interface IApplicationUserManager
 {
     Task<ApplicationUser?> FindByEmailAsync(string email);
