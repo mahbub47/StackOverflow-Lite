@@ -8,6 +8,11 @@ using System.Collections.ObjectModel;
 
 namespace StackOverflow_Lite.Application.Features.Questions.Queries.GetQuestionsByTags;
 
+/// <summary>
+/// QueryHandler for searching questions by tags
+/// </summary>
+/// <param name="dbContext"></param>
+/// <param name="userService"></param>
 public class GetQuestionByTagsQueryHandler(
     IApplicationDbContext dbContext,
     IUserService userService) : IQueryHandler<GetQuestionByTagsQuery, ErrorOr<IEnumerable<QuestionDto>>>
@@ -20,12 +25,15 @@ public class GetQuestionByTagsQueryHandler(
 
         foreach (var tag in request.Tags)
         {
-            var dbTag = await dbContext.Tags.AsNoTracking().Where(t => t.Name.ToLower() == tag.ToLower())
-                                                           .FirstOrDefaultAsync(cancellationToken);
+            var dbTag = await dbContext.Tags
+                                       .AsNoTracking()
+                                       .Where(t => t.Name.ToLower() == tag.ToLower())
+                                       .FirstOrDefaultAsync(cancellationToken);
             if (dbTag is null) continue;
-            var tagQuestions = await dbContext.QuestionTags.Where(qt => qt.TagId == dbTag.Id)
-                                                           .Select(qt => qt.Question)
-                                                           .ToListAsync(cancellationToken);
+            var tagQuestions = await dbContext.QuestionTags
+                                              .Where(qt => qt.TagId == dbTag.Id)
+                                              .Select(qt => qt.Question)
+                                              .ToListAsync(cancellationToken);
             questions.AddRange(tagQuestions);
         }
 
@@ -33,9 +41,10 @@ public class GetQuestionByTagsQueryHandler(
         {
             var auther = await userService.GetUserByIdAsync(question.AutherId.ToString());
             if(auther is null) continue;
-            var tags = await dbContext.QuestionTags.Where(qt => qt.QuestionId == question.Id)
-                                                   .Select(qt => qt.Tag.Name)                   
-                                                   .ToListAsync(cancellationToken);
+            var tags = await dbContext.QuestionTags
+                                      .Where(qt => qt.QuestionId == question.Id)
+                                      .Select(qt => qt.Tag.Name)                   
+                                      .ToListAsync(cancellationToken);
             responseQuestions.Add(new QuestionDto(
                 question.Id.ToString(),
                 question.Title,

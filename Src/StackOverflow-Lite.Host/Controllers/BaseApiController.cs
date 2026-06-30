@@ -5,6 +5,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace StackOverflow_Lite.Host.Controllers;
 
+/// <summary>
+/// Base API Controller that contains all common resources for Controllers
+/// </summary>
 [ApiController]
 [Authorize]
 public abstract class BaseApiController : ControllerBase

@@ -4,6 +4,9 @@ using Microsoft.Extensions.Configuration;
 
 namespace StackOverflow_Lite.Infrastructure.Persistance;
 
+/// <summary>
+/// This DesignTimeContextFactory class ensure better design time migration
+/// </summary>
 public class ApplicationDesignTimeContextFactory : IDesignTimeDbContextFactory<ApplicationDbContext>
 {
     public ApplicationDbContext CreateDbContext(string[] args)

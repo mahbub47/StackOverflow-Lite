@@ -7,6 +7,11 @@ using System.Collections.ObjectModel;
 
 namespace StackOverflow_Lite.Application.Features.Questions.Queries.GetAllQuestions;
 
+/// <summary>
+/// QueryHandler for fetching all questions from the database
+/// </summary>
+/// <param name="dbContext"></param>
+/// <param name="userService"></param>
 public class GetAllQuestionQueryHandler(
     IApplicationDbContext dbContext,
     IUserService userService) : IQueryHandler<GetAllQuestionQuery, ErrorOr<IEnumerable<QuestionDto>>>

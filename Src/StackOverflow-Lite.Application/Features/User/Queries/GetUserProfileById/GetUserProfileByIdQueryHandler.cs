@@ -6,6 +6,11 @@ using StackOverflow_Lite.Application.Features.User.DTOs;
 
 namespace StackOverflow_Lite.Application.Features.User.Queries.GetUserProfileById;
 
+/// <summary>
+/// QueryHadler for fetching user profile by user id
+/// </summary>
+/// <param name="userService"></param>
+/// <param name="dbContext"></param>
 public class GetUserProfileByIdQueryHandler(
     IUserService userService, 
     IApplicationDbContext dbContext) : IQueryHandler<GetUserProfileByIdQuery, ErrorOr<UserProfileDto>>
@@ -20,13 +25,11 @@ public class GetUserProfileByIdQueryHandler(
         var userQuestions = await dbContext.Questions.AsNoTracking().Where(q => q.AutherId == user.Id).ToListAsync();
         var userAnswers = await dbContext.Answers.AsNoTracking().Where(a => a.AutherId == user.Id).ToListAsync();
 
-        return new UserProfileDto
-        {
-            Id = user.Id,
-            Name = $"{user.FirstName} {user.LastName}",
-            UserName = user.UserName,
-            Email = user.Email,
-            ReputationScore = userReputation!.ReputationScore
-        };
+        return new UserProfileDto(
+            user.Id,
+            $"{user.FirstName} {user.LastName}",
+            user.UserName,
+            user.Email,
+            userReputation!.ReputationScore);
     }
 }

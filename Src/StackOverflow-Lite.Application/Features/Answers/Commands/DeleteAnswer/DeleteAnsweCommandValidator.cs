@@ -2,6 +2,9 @@
 
 namespace StackOverflow_Lite.Application.Features.Answers.Commands.DeleteAnswer;
 
+/// <summary>
+/// validation for the DeleteAnswerCommand
+/// </summary>
 public class DeleteAnsweCommandValidator : AbstractValidator<DeleteAnsweCommand>
 {
     public DeleteAnsweCommandValidator()

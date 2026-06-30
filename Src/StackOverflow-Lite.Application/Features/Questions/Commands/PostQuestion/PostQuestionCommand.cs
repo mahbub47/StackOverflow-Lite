@@ -5,6 +5,12 @@ using StackOverflow_Lite.Application.Features.Questions.DTOs;
 
 namespace StackOverflow_Lite.Application.Features.Questions.Commands.PostQuestion;
 
+/// <summary>
+/// Command for posting a question 
+/// </summary>
+/// <param name="Title"></param>
+/// <param name="Description"></param>
+/// <param name="Tags"></param>
 public record PostQuestionCommand(
     string Title,
     string Description,

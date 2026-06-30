@@ -5,6 +5,10 @@ using Microsoft.OpenApi;
 
 namespace LogiSphere.Host.OpenApi;
 
+/// <summary>
+/// DocumentTransformer for updating OpenAPI document for the JWT Bearer security Scheme
+/// </summary>
+/// <param name="authenticationSchemeProvider"></param>
 internal sealed class BearerSecuritySchemeTransformer(
     IAuthenticationSchemeProvider authenticationSchemeProvider
 ) : IOpenApiDocumentTransformer

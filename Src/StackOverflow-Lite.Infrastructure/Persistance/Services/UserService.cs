@@ -8,6 +8,13 @@ using StackOverflow_Lite.Infrastructure.Persistance.Identity.Interfaces;
 
 namespace StackOverflow_Lite.Infrastructure.Persistance.Services;
 
+/// <summary>
+/// Identity Service class that handles all IdentityUser related operations
+/// </summary>
+/// <param name="userManager"></param>
+/// <param name="tokenService"></param>
+/// <param name="configuration"></param>
+/// <param name="userResolver"></param>
 public class UserService(
     IApplicationUserManager userManager, 
     ITokenService tokenService,

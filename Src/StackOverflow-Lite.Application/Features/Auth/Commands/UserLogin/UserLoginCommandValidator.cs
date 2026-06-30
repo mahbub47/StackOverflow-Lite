@@ -2,6 +2,9 @@
 
 namespace StackOverflow_Lite.Application.Features.Auth.Commands.UserLogin;
 
+/// <summary>
+/// validator fo the user login command
+/// </summary>
 public class UserLoginCommandValidator : AbstractValidator<UserLoginCommand>
 {
     public UserLoginCommandValidator()

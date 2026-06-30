@@ -9,6 +9,11 @@ using StackOverflow_Lite.Domain.Enums;
 
 namespace StackOverflow_Lite.Application.Features.Votes.Commands.VoteAnswer;
 
+/// <summary>
+/// CommandHandler for voting an answer
+/// </summary>
+/// <param name="dbContext"></param>
+/// <param name="userService"></param>
 public class VoteAnswerCommandHandler(
     IApplicationDbContext dbContext,
     IUserService userService) : ICommandHandler<VoteAnswerCommand, ErrorOr<Success>>

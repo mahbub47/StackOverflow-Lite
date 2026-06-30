@@ -2,6 +2,9 @@
 
 namespace StackOverflow_Lite.Application.Features.User.Commands.UserRegistration;
 
+/// <summary>
+/// validator for UserRegistrationCommand
+/// </summary>
 public class UserRegistrationCommandValidator : AbstractValidator<UserRegistrationCommand>
 {
     public UserRegistrationCommandValidator()

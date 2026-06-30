@@ -1,5 +1,8 @@
 ﻿namespace StackOverflow_Lite.Domain.Entities;
 
+/// <summary>
+/// This Entity contains information about a user reeputation
+/// </summary>
 public class UserReputation
 {
     public Guid Id { get; set; }

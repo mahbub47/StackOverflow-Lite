@@ -5,6 +5,9 @@ using MediatR;
 
 namespace StackOverflow_Lite.Application;
 
+/// <summary>
+/// This class separate the DI registration from the HOST project and register all the necessary services for the Application layer
+/// </summary>
 public static class DependencyInjection
 {
     public static IServiceCollection AddApplicationServices(this IServiceCollection services)

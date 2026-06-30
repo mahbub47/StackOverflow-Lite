@@ -6,6 +6,11 @@ using StackOverflow_Lite.Application.Features.User;
 
 namespace StackOverflow_Lite.Application.Features.Questions.Commands.DeleteQuestion;
 
+/// <summary>
+/// CommandHandler for deleting a question
+/// </summary>
+/// <param name="dbContext"></param>
+/// <param name="userService"></param>
 public class DeleteQuestionCommandHandler(
     IApplicationDbContext dbContext,
     IUserService userService) : ICommandHandler<DeleteQuestionCommand, ErrorOr<Deleted>>

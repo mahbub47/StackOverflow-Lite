@@ -4,6 +4,9 @@ using System.Reflection;
 
 namespace StackOverflow_Lite.Host;
 
+/// <summary>
+/// Separating DI registration for the presentation layer from the program.cs file
+/// </summary>
 public static class DependencyInjection
 {
     public static IServiceCollection AddPresentationServices(this IServiceCollection Services)

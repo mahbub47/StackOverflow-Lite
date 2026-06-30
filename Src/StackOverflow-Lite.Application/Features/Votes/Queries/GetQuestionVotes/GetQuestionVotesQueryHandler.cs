@@ -6,6 +6,10 @@ using StackOverflow_Lite.Application.Features.Questions;
 
 namespace StackOverflow_Lite.Application.Features.Votes.Queries.GetQuestionVotes;
 
+/// <summary>
+/// QueryHandler for fetching vote count of a question
+/// </summary>
+/// <param name="dbContext"></param>
 public class GetQuestionVotesQueryHandler(IApplicationDbContext dbContext) : IQueryHandler<GetQuestionVotesQuery, ErrorOr<int>>
 {
     public async Task<ErrorOr<int>> Handle(GetQuestionVotesQuery request, CancellationToken cancellationToken)

@@ -2,6 +2,9 @@
 
 namespace StackOverflow_Lite.Application.Features.Auth;
 
+/// <summary>
+/// Custom Authentication related errors
+/// </summary>
 public static class AuthErrors
 {
     public static Error InvalidCredentials => Error.Validation("Auth.InvalidCredentials", "Invalid email or password");

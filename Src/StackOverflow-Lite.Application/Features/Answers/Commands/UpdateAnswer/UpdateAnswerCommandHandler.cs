@@ -6,6 +6,11 @@ using StackOverflow_Lite.Application.Features.Auth;
 
 namespace StackOverflow_Lite.Application.Features.Answers.Commands.UpdateAnswer;
 
+/// <summary>
+/// CommandHandler for updaing an answer
+/// </summary>
+/// <param name="dbContext"></param>
+/// <param name="userService"></param>
 public class UpdateAnswerCommandHandler(
     IApplicationDbContext dbContext,
     IUserService userService) : ICommandHandler<UpdateAnswerCommand, ErrorOr<Updated>>
@@ -14,11 +19,16 @@ public class UpdateAnswerCommandHandler(
     {
         var user = await userService.GetloginUserAsync();
         if (user is null) return AuthErrors.UnauthorizedError;
-        var answer = await dbContext.Answers.Where(a => a.Id == Guid.Parse(request.AnswerId)).FirstOrDefaultAsync();
+
+        var answer = await dbContext.Answers
+                                    .Where(a => a.Id == Guid.Parse(request.AnswerId))
+                                    .FirstOrDefaultAsync(cancellationToken);
         if (answer is null) return AnswerErrors.AnswerNotFoundError;
         if (answer.AutherId != user.Id) return AuthErrors.UnauthorizedError;
         answer.Description = request.Description;
+
         await dbContext.SaveChangesAsync();
+
         return new Updated();
     }
 }

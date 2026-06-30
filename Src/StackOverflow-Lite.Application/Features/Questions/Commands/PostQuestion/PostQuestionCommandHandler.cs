@@ -8,6 +8,11 @@ using StackOverflow_Lite.Domain.Entities;
 
 namespace StackOverflow_Lite.Application.Features.Questions.Commands.PostQuestion;
 
+/// <summary>
+/// Command handler for posting a question
+/// </summary>
+/// <param name="userService"></param>
+/// <param name="dbContext"></param>
 public class PostQuestionCommandHandler(
     IUserService userService, 
     IApplicationDbContext dbContext)
@@ -17,11 +22,9 @@ public class PostQuestionCommandHandler(
     {
         var user = await userService.GetloginUserAsync();
         if (user is null) return UserErrors.UserNotFound;
-        var questionId = Guid.NewGuid();
 
         var question = new Question
         {
-            Id = questionId,
             Title = request.Title,
             Description = request.Description,
             AutherId = user.Id,
@@ -30,7 +33,7 @@ public class PostQuestionCommandHandler(
 
         await dbContext.Questions.AddAsync(question);
 
-        await QuestionTagResolver(request.Tags, questionId);
+        await QuestionTagResolver(request.Tags, question.Id, cancellationToken);
 
         return new CreateQuestionResponseDto(
             question.Id.ToString(), 
@@ -40,11 +43,13 @@ public class PostQuestionCommandHandler(
             question.PostedAt);
     }
 
-    private async Task QuestionTagResolver(List<string> tags, Guid questionId)
+    private async Task QuestionTagResolver(List<string> tags, Guid questionId, CancellationToken cancellationToken = default)
     {
         foreach (var tag in tags)
         {
-            var existingTag = await dbContext.Tags.Where(t => t.Name == tag).FirstOrDefaultAsync();
+            var existingTag = await dbContext.Tags
+                                             .Where(t => t.Name == tag)
+                                             .FirstOrDefaultAsync(cancellationToken);
             if (existingTag == null)
             {
                 var newTag = new Tag

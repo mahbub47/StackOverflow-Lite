@@ -6,6 +6,11 @@ using StackOverflow_Lite.Application.Features.User.DTOs;
 
 namespace StackOverflow_Lite.Application.Features.User.Queries.GetUserProfileByUsername;
 
+/// <summary>
+/// QueryHandler for fetching user profile by username
+/// </summary>
+/// <param name="userService"></param>
+/// <param name="dbContext"></param>
 public class GetUserProfileByUsernameQueryHandler(
     IUserService userService, 
     IApplicationDbContext dbContext) : IQueryHandler<GetUserProfileByUsernameQuery, ErrorOr<UserProfileDto>>
@@ -15,15 +20,16 @@ public class GetUserProfileByUsernameQueryHandler(
         var user = await userService.GetUserByUsernameAsync(request.username);
         if (user is null) return UserErrors.UserNotFound;
 
-        var userReputation = await dbContext.UserReputations.AsNoTracking().Where(r => r.UserId == user.Id).FirstOrDefaultAsync();
+        var userReputation = await dbContext.UserReputations
+                                            .AsNoTracking()
+                                            .Where(r => r.UserId == user.Id)
+                                            .FirstOrDefaultAsync(cancellationToken);
 
-        return new UserProfileDto
-        {
-            Id = user.Id,
-            Name = $"{user.FirstName} {user.LastName}",
-            UserName = user.UserName,
-            Email = user.Email,
-            ReputationScore = userReputation!.ReputationScore
-        };
+        return new UserProfileDto(
+            user.Id,
+            $"{user.FirstName} {user.LastName}",
+            user.UserName,
+            user.Email,
+            userReputation!.ReputationScore);
     }
 }

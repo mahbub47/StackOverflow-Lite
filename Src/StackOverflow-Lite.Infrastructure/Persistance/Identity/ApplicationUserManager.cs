@@ -5,6 +5,9 @@ using StackOverflow_Lite.Infrastructure.Persistance.Identity.Interfaces;
 
 namespace StackOverflow_Lite.Infrastructure.Persistance.Identity;
 
+/// <summary>
+/// Class that contains actual usermanager
+/// </summary>
 public class ApplicationUserManager : UserManager<ApplicationUser>, IApplicationUserManager
 {
     public ApplicationUserManager(

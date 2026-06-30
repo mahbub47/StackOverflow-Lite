@@ -5,9 +5,17 @@ using StackOverflow_Lite.Application.Features.User.Queries.GetUserProfileByUsern
 
 namespace StackOverflow_Lite.Host.Controllers;
 
+/// <summary>
+/// API Controller for managing User related data
+/// </summary>
 [Route("api/users")]
 public class UserController : BaseApiController
 {
+    /// <summary>
+    /// Retrieves a user profile by user identifier.
+    /// </summary>
+    /// <param name="id">The unique identifier of the user.</param>
+    /// <returns>An ActionResult containing the user profile data.</returns>
     [HttpGet("{id}")]
     public async Task<ActionResult<UserProfileDto>> GetUserProfile([FromRoute]string id)
     {
@@ -15,6 +23,11 @@ public class UserController : BaseApiController
         return ToActionResult(await Mediator.Send(request));
     }
 
+    /// <summary>
+    /// Retrieves a user profile by username.
+    /// </summary>
+    /// <param name="username">The username of the user whose profile is requested.</param>
+    /// <returns>An ActionResult containing the user profile data.</returns>
     [HttpGet("profile/{username}")]
     public async Task<ActionResult<UserProfileDto>> GetUserProfileByName([FromRoute] string username)
     {

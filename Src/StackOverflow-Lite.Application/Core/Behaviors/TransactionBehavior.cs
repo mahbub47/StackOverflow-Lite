@@ -5,6 +5,11 @@ using System.Windows.Input;
 
 namespace StackOverflow_Lite.Application.Core.Behaviors;
 
+/// <summary>
+/// This PipelineBehavior class handles transactional operations for the commands that inherit ITransactionalCommand
+/// </summary>
+/// <typeparam name="TRequest"></typeparam>
+/// <typeparam name="TResponse"></typeparam>
 public class TransactionBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
     where TRequest : notnull
 {

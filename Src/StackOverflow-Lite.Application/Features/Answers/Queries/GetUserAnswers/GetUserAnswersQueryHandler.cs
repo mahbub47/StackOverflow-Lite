@@ -8,6 +8,11 @@ using System.Collections.ObjectModel;
 
 namespace StackOverflow_Lite.Application.Features.Answers.Queries.GetUserAnswers;
 
+/// <summary>
+/// QueryHandler for fetching all the answers posted by the logged in user
+/// </summary>
+/// <param name="dbContext"></param>
+/// <param name="userService"></param>
 public class GetUserAnswersQueryHandler(
     IApplicationDbContext dbContext,
     IUserService userService) : IQueryHandler<GetUserAnswersQuery, ErrorOr<IEnumerable<AnswerDto>>>
@@ -17,21 +22,22 @@ public class GetUserAnswersQueryHandler(
         var user = await userService.GetloginUserAsync();
         if (user is null) return AuthErrors.UnauthorizedError;
 
-        var answers = await dbContext.Answers.AsNoTracking().Where(a => a.AutherId == user.Id).ToListAsync();
+        var answers = await dbContext.Answers
+                                     .AsNoTracking()
+                                     .Where(a => a.AutherId == user.Id)
+                                     .ToListAsync(cancellationToken);
 
         var responseAnswers = new Collection<AnswerDto>();
 
         foreach (var answer in answers)
         {
-            responseAnswers.Add(new AnswerDto
-            {
-                Id = answer.Id.ToString(),
-                Content = answer.Description,
-                Score = answer.Score,
-                IsAccepted = answer.IsAccepted,
-                User = user,
-                PostedAt = answer.PostedAt
-            });
+            responseAnswers.Add(new AnswerDto(
+                answer.Id.ToString(),
+                answer.Description,
+                answer.IsAccepted,
+                user,
+                answer.PostedAt,
+                answer.Score));
         }
 
         return responseAnswers;

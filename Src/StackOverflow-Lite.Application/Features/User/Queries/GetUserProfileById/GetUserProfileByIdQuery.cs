@@ -4,4 +4,8 @@ using StackOverflow_Lite.Application.Features.User.DTOs;
 
 namespace StackOverflow_Lite.Application.Features.User.Queries.GetUserProfileById;
 
+/// <summary>
+/// Query for fetching user profile by user id
+/// </summary>
+/// <param name="id"></param>
 public record GetUserProfileByIdQuery(string id) : IQuery<ErrorOr<UserProfileDto>>;

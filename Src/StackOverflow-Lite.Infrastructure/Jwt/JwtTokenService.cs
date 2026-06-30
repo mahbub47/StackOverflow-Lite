@@ -8,6 +8,10 @@ using System.Text;
 
 namespace StackOverflow_Lite.Infrastructure.Jwt;
 
+/// <summary>
+/// JWT token service for generating JWT Token for authenticated user
+/// </summary>
+/// <param name="settings"></param>
 public class JwtTokenService(JwtSettings settings) : ITokenService
 {
     public string GenerateToken(ApplicationUser user)
